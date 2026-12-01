@@ -94,84 +94,88 @@ const schema = [
 ---
 
 <Base title={title} description={description} schema={schema}>
-  <section class="border-b-2 border-rule pt-(--section-gap-s) pb-14">
+  <section class="desk pt-24 pb-16">
     <div class="wrap">
-      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <nav aria-label="Breadcrumb" class="text-sm muted">
         <ol class="flex gap-2">
           <li><a class="link" href="/">Beranda</a></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page">Harga</li>
         </ol>
       </nav>
-      <h1 class="display-xl mt-6">Harga Interactive Flat Panel KEINONE</h1>
-      <div class="mt-10 grid items-end gap-8 border-t border-rule pt-6 lg:grid-cols-12">
-        <p class="lg:col-span-7">
-          <span class="price block text-[length:var(--text-display-s)] leading-none"><span class="whitespace-nowrap">{juta(minPrice)}</span> sampai <span class="whitespace-nowrap">{juta(maxPrice)}</span></span>
-          <small class="mt-2 block text-sm text-muted">Harga unit {site.priceDate}, ukuran 55 sampai 98 inch</small>
-        </p>
-        <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-          <a class="btn btn--primary" href={wa('HARGA-HERO')} rel="noopener">Minta penawaran</a>
-          <a class="btn" href="#daftar-harga">Lihat daftar harga</a>
+      <div class="mt-8 grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+        <h1 class="lg:col-span-7">Harga Interactive Flat Panel KEINONE</h1>
+        <div class="lg:col-span-5">
+          <p class="stock tag text-center">
+            <span class="range block text-display-s"><span class="price">{juta(minPrice)}</span> <span class="tag-word">sampai</span> <span class="price">{juta(maxPrice)}</span></span>
+            <small class="mt-4 block text-sm muted">Harga unit {site.priceDate}, ukuran 55 sampai 98 inch</small>
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <a class="btn btn--primary" href={wa('HARGA-HERO')} rel="noopener">Minta penawaran</a>
+            <a class="btn" href="#daftar-harga">Lihat daftar harga</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="daftar-harga" class="bg-paper-2 pt-24 pb-(--section-gap-s)">
+  <section id="daftar-harga" class="pt-24 pb-(--section-gap-s)">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 class="lg:col-span-7">Daftar harga per ukuran</h2>
-        <p class="text-muted lg:col-span-4 lg:col-start-9">Belum termasuk PPN, ongkos kirim, dan instalasi. Harga dapat berubah.</p>
+        <p class="muted lg:col-span-4 lg:col-start-9">Belum termasuk PPN, ongkos kirim, dan instalasi. Harga dapat berubah.</p>
       </div>
-      <table class="register mt-12">
-        <thead>
-          <tr><th scope="col">Ukuran</th><th scope="col">Kapasitas</th><th scope="col">Luas ruang</th><th scope="col">Harga unit</th><th scope="col">Stand</th></tr>
-        </thead>
-        <tbody>
-          {sizes.map((s) => (
-            <tr>
-              <td>{s.inch} inch</td>
-              <td data-label="Kapasitas" class="wide max-sm:order-2">{s.people} orang</td>
-              <td data-label="Luas" class="wide max-sm:order-2">{s.areaM2} m²</td>
-              <td class="price text-[length:var(--text-title)] max-sm:order-1">{juta(s.price)}</td>
-              <td data-label="Stand" class="wide max-sm:order-2">{juta(s.stand)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div class="stock sheet mt-12">
+        <table class="register">
+          <thead>
+            <tr><th scope="col">Ukuran</th><th scope="col">Kapasitas</th><th scope="col">Luas ruang</th><th scope="col">Harga unit</th><th scope="col">Stand</th></tr>
+          </thead>
+          <tbody>
+            {sizes.map((s) => (
+              <tr>
+                <td>{s.inch} inch</td>
+                <td data-label="Kapasitas" class="wide max-sm:order-2">{s.people} orang</td>
+                <td data-label="Luas" class="wide max-sm:order-2">{s.areaM2} m²</td>
+                <td class="num text-title max-sm:order-1">{juta(s.price)}</td>
+                <td data-label="Stand" class="wide max-sm:order-2">{juta(s.stand)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section class="py-(--section-gap)">
-    <div class="wrap grid items-center gap-12 lg:grid-cols-12">
+  <section class="bg-paper-2 py-(--section-gap)">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-6">
         <h2>Yang membuat harga berbeda</h2>
-        <dl class="mt-10 border-t-2 border-rule">
+        <dl class="mt-10 border-t border-rule">
           {factors.map((f) => (
             <div class="border-b border-rule-2 py-5">
-              <dt class="font-display text-[length:var(--text-title)] font-semibold">{f.title}</dt>
-              <dd class="m-0 mt-2 text-muted">{f.text}</dd>
+              <dt class="text-title font-semibold tracking-[-0.02em]">{f.title}</dt>
+              <dd class="m-0 mt-2 muted">{f.text}</dd>
             </div>
           ))}
         </dl>
       </div>
       <figure class="lg:col-span-5 lg:col-start-8">
-        <div class="fig aspect-[3/4]" data-slot="ukuran" data-alt="Deretan panel berbagai ukuran">
+        <div class="aspect-[3/4] rounded-card" data-slot="ukuran" data-alt="Deretan panel berbagai ukuran">
           <Image src={ukuran} alt="Deretan interactive flat panel KEINONE berbagai ukuran, dari 55 sampai 110 inch" widths={[480, 960]} sizes="(min-width: 64rem) 35vw, 90vw" />
         </div>
-        <figcaption class="mt-3 text-sm text-muted">Panel KEINONE berjajar dari ukuran terbesar ke terkecil.</figcaption>
+        <figcaption class="mt-3 text-sm muted">Panel KEINONE berjajar dari ukuran terbesar ke terkecil.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="border-y-2 border-rule bg-paper-3 py-(--section-gap-s)">
+  <section class="board py-(--section-gap-s)">
     <div class="wrap">
       <h2 class="max-w-[24ch]">Biaya di luar harga unit</h2>
-      <ul class="mt-12 grid gap-8 md:grid-cols-3">
+      <ul class="board-cells mt-12 grid gap-8 md:grid-cols-3 md:gap-0">
         {extras.map((e) => (
-          <li class="border-t-2 border-rule pt-6">
+          <li>
             <h3>{e.title}</h3>
-            <p class="mt-3 text-muted">{e.text}</p>
+            <p class="mt-3 muted">{e.text}</p>
           </li>
         ))}
       </ul>
@@ -180,15 +184,15 @@ const schema = [
 
   <Faq heading="Pertanyaan tentang harga" items={faqs} />
 
-  <section class="border-t-2 border-rule py-(--section-gap-s)">
+  <section class="py-(--section-gap)">
     <div class="wrap">
       <h2 class="max-w-[24ch]">Sebelum minta penawaran</h2>
-      <ol class="mt-12 grid gap-8 md:grid-cols-3">
+      <ol class="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
         {questions.map((q, i) => (
-          <li class="border-t-2 border-rule pt-6">
-            <span class="num text-sm text-muted">{i + 1}</span>
-            <h3 class="mt-3">{q.title}</h3>
-            <p class="mt-3 text-muted">{q.text}</p>
+          <li class="stock card-tab">
+            <span class="tab">{i + 1}</span>
+            <h3>{q.title}</h3>
+            <p class="mt-3 muted">{q.text}</p>
           </li>
         ))}
       </ol>

@@ -10,7 +10,7 @@ Live at `https://interactiveflatpanelpratama.com`. Leads come in through WhatsAp
 
 ## Stack
 
-Astro 7.4 (static) · Tailwind CSS 4.3 (`@tailwindcss/vite`) · `@astrojs/sitemap` · TypeScript (strict). Design built with the Hallmark skill, Blueprint theme.
+Astro 7.4 (static) · Tailwind CSS 4.3 (`@tailwindcss/vite`) · `@astrojs/sitemap` · TypeScript (strict). Design built with the Hallmark skill, Coral theme in the owner palette (`#FF9808` `#ECCEA8` `#A98585` `#494848`); see `AGENTS.md` section 6.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ src/
   layouts/       Base.astro: <head> SEO, JSON-LD, nav, footer
   pages/         index.astro, harga-interactive-flat-panel.astro
   styles/        global.css (Tailwind + components), tokens.css, base.css
-public/          favicon.png, robots.txt
+public/          favicon.png, robots.txt, fonts/ (General Sans), textures/ (paper SVGs)
 ```
 
 `Assets/` and `references/` hold internal material (cost prices, old quotations, datasheets, keyword research). They are git-ignored and must never be deployed.

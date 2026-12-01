@@ -1,103 +1,137 @@
-/* Hallmark · shape: Marquee Hero (draw ba720d; hero posture swapped Corridor to Counter, the offer is the hero) · genre: modern-minimal · theme: Blueprint (deal 3/3, seed indonesian-keinone-interactive-flat-68a5·e06433da·2026-12-01·r0) · job: buy · draw: ba720d
- * hero: Counter · nav: slab · footer: colophon block · imagery: product cutout natural in the hero, owner's KEINONE photographs as cyanotypes, one JNE tracking capture · signature: the six panel widths drawn to scale on dimension strings, each with its price · blueprint: cyanotype, sheet hue moved to 260 for the KEINONE blue
- * axes: mid/geometric-sans/neutral · posture: drenched · contrast: pass · fold: pass · brand: KEINONE (spec 2026-12-01, from the logo file) · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a price list argues little on its own; led with the panel widths drawn to scale so the size choice reads before the price */
-/* Hallmark · waive 23 · posture: drenched, --color-accent equals --color-ink on the Blueprint sheet · the white line ink is both text and signal on this cyanotype page, so every heading counts as accent */
+/* Hallmark · shape: Stat-Led (draw 54ba9f; the sticky buy bar became the sticky masthead with its WhatsApp card, so no action is added) · genre: modern-minimal · theme: Coral (deal 1/3, seed keinone-interactive-flat-panel-0112·e06433da·2026-12-01·r0) · redesign: full · job: buy · draw: 54ba9f
+ * hero: Corridor (/), Banner (/harga-interactive-flat-panel/) · nav: masthead · footer: letter close · imagery: product cutout natural on the paper, owner's KEINONE photographs muted, one JNE capture beside a built delivery slip · signature: the opening price pressed into a cotton tag on the sand desk
+ * axes: light/grotesk-sans/warm · posture: committed (the sand paper family carries the desk, the bands and the stock; orange stays the signal) · contrast: pass · fold: pass · brand: Interactive Flat Panel Pratama (owner palette and logo1, spec 2026-12-01) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, a price list reads like any reseller; the opening price is set huge on a cotton tag and the six real widths are drawn to scale on the price sheet */
+/* Hallmark · answered F2 · the three periods in Base.astro are the JavaScript spread inside the JSON-LD map, not prose */
+/* Hallmark · answered F4 · Coral sets every control as a letterpress card: the cotton card is the secondary, the orange card is the one primary on each page */
 /* Hallmark · waive 44c · the harga page hero is a Banner over its price register, the home hero fills the screen · procurement visitors on the price page come for the table, so it starts above the fold */
-/* Hallmark · answered F2 · the three periods in Base.astro are a JavaScript spread inside the JSON-LD expression, not prose */
-/* Hallmark · dismissed 58 · the 82 to 84 word windows hold the six FAQ questions (answers stay closed) with the footer colophon, or the price hero with its six-row register top; the 18-word hero paragraph is one sentence plus the offer price and its date line */
-/* Note · the KEINONE red stays inside the logo on its light plate: a red fill on the cyanotype sheet would be the second colour the theme refuses */
+/* Hallmark · dropped logo-keinone.ByhpwGJF_Z13Wf2m.webp · the owner removed the KEINONE logo from the site (Rev 3, Q3); logo1 replaces it in the masthead and footer */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
+
+@font-face { font-family: "General Sans"; src: url("/fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("/fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("/fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 
 /* Tailwind owns .container (breakpoint max-widths), so the Hallmark container is .wrap: capped, centred, with gutters */
 html, body { overflow-x: clip; }
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 
-@theme inline {
-  --color-*: initial;
-  --color-paper: var(--color-paper);
-  --color-paper-2: var(--color-paper-2);
-  --color-paper-3: var(--color-paper-3);
-  --color-plate: var(--color-plate);
-  --color-ink: var(--color-ink);
-  --color-ink-2: var(--color-ink-2);
-  --color-muted: var(--color-muted);
-  --color-rule: var(--color-rule);
-  --color-rule-2: var(--color-rule-2);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-outlier);
-}
-
 @layer components {
-  h1, h2 { text-transform: uppercase; line-height: 1.02; }
-  .display-xl { font-size: clamp(2.25rem, 6vw + 0.5rem, 6.25rem); max-width: none; }
-  .num { font-family: var(--font-outlier); font-weight: 500; }
-  .price { font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-display); }
+  h1, h2, h3 { font-weight: var(--display-weight); }
+  .display-s { font-size: var(--text-display-s); line-height: 1.04; }
+  .num { font-family: var(--font-outlier); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--color-muted); }
 
-  /* the slab: a heavy full-width bar */
-  .slab { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper-3); border-bottom: var(--rule-heavy) solid var(--color-rule); }
-  .slab a:not(.btn) { text-decoration: none; }
-  .slab a:not(.btn):hover { text-decoration: underline; }
-  .plate { display: inline-flex; align-items: center; background: var(--color-plate); padding: var(--space-2xs) var(--space-xs); }
+  /* surfaces: the sand desk, cotton stock, the one charcoal board */
+  .desk { background-color: var(--color-desk); background-image: radial-gradient(90% 120% at 0% 30%, color-mix(in oklab, var(--color-cotton) 55%, transparent), transparent 62%), var(--tex-desk); }
+  .stock { background-color: var(--color-cotton); background-image: linear-gradient(100deg, var(--color-cotton), transparent 45%), var(--tex-cotton); color: var(--color-print); border-radius: var(--radius-stock); box-shadow: var(--edge-stock), var(--cast-stock); }
+  .board { background: var(--color-board); color: var(--color-board-type); --color-focus: var(--color-board-focus); }
+  .board .muted { color: var(--color-board-muted); }
+  .plate { display: inline-flex; align-items: center; background: var(--color-plate); border-radius: var(--radius-stock); box-shadow: var(--edge-stock), var(--cast-stock); padding: var(--space-2xs) var(--space-sm); }
 
-  /* controls: ink-filled primary, outlined secondary, square, 48px */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: var(--space-sm) var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: 0; background: transparent; color: var(--color-ink); font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-  .btn:hover { background: var(--color-paper-3); }
-  .btn:active { background: var(--color-paper-2); }
-  .btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-accent-ink); }
-  .btn--primary:hover { background: var(--color-ink-2); }
-  .btn--primary:active { background: var(--color-muted); }
+  /* masthead: the logo centred on its white card, links either side, sticky */
+  .masthead { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+  .masthead nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-lg); min-height: 80px; }
+  .navlink { font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .navlink:hover { text-decoration: underline; text-decoration-color: var(--color-accent-2); }
+  @media (max-width: 48rem) { .masthead nav { grid-template-columns: auto minmax(0, 1fr); min-height: 64px; } }
+
+  /* controls: letterpress cards, 48px, the label pressed in */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); background-color: var(--color-cotton); background-image: var(--tex-cotton); color: var(--color-print); font-weight: 500; text-decoration: none; text-shadow: 0.5px 0.75px 0 var(--color-cotton); white-space: nowrap; cursor: pointer; box-shadow: var(--edge-stock), var(--cast-stock); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+  .btn:active { transform: translateY(1px); box-shadow: var(--edge-stock); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn--primary { background-color: var(--color-accent); background-image: linear-gradient(100deg, color-mix(in oklab, var(--color-cotton) 22%, transparent), transparent 55%); color: var(--color-accent-ink); text-shadow: 0 0.75px 0 color-mix(in oklab, var(--color-cotton) 40%, transparent); }
   .btn svg { flex-shrink: 0; }
-  .link { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; }
-  .link:hover { text-decoration: none; }
+  .link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--color-rule); }
+  .link:hover { text-decoration-color: var(--color-accent-2); }
+  .board .link { text-decoration-color: var(--color-board-muted); }
+  .board .link:hover { text-decoration-color: var(--color-accent); }
 
-  /* figures: a keyline and a second keyline 5px inside */
-  .fig { position: relative; border: var(--rule-hair) solid var(--color-rule); }
-  .fig::after { content: ""; position: absolute; inset: 5px; z-index: 2; border: var(--rule-hair) solid var(--color-rule-2); pointer-events: none; }
+  /* the price: a lone figure huge, its unit beside it */
+  .price-figure { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, 7vw + 0.75rem, 8rem); font-variant-numeric: tabular-nums; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; }
+  .range { font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+  .tag-word { font-size: var(--text-title); font-weight: 500; letter-spacing: 0; }
+  .price { font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap; }
+  .tag { position: relative; padding: var(--space-xl) var(--space-2xl) var(--space-lg); }
+  @media (max-width: 40rem) { .tag { padding: var(--space-xl) var(--space-lg) var(--space-lg); } }
+  .tag::before { content: ""; position: absolute; top: var(--space-md); left: 50%; width: var(--space-sm); height: var(--space-sm); margin-left: calc(var(--space-sm) / -2); border-radius: var(--radius-pill); background: var(--color-desk); box-shadow: var(--press-groove); }
 
-  /* the dimension string: measures a real width, ticks at both ends */
-  .dim { position: relative; height: var(--rule-hair); background: var(--color-rule); }
-  .dim::before, .dim::after { content: ""; position: absolute; top: calc(var(--tick) / -2); width: var(--rule-hair); height: var(--tick); background: var(--color-rule); transform: rotate(45deg); }
-  .dim::before { left: 0; }
-  .dim::after { right: 0; }
+  /* the product cutout casts to the right, lit from the left */
+  .cutout { filter: drop-shadow(14px 12px 18px oklch(var(--shade) / 0.22)); }
 
-  /* the drawing register: a keylined table, heavy rule under the head row */
-  .register { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .register th { font-size: var(--text-sm); font-weight: 500; text-align: left; color: var(--color-muted); padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-heavy) solid var(--color-rule); white-space: nowrap; }
-  .register td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); vertical-align: top; }
-  .register td:first-child { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); }
+  /* the price sheet: ruled rows on cotton, each width drawn to scale */
+  .sheet { padding: var(--space-lg) var(--space-xl) var(--space-md); }
+  .sheet-row { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) minmax(0, 8rem) auto; align-items: center; gap: var(--space-md) var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+  .sheet-row:last-child { border-bottom: 0; }
+  .bar { height: var(--space-xs); border-radius: var(--radius-pill); background: var(--color-mauve); }
+  @media (max-width: 40rem) {
+    .sheet { padding: var(--space-md) var(--space-lg) var(--space-xs); }
+    .sheet-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .sheet-row > .bar-cell { grid-column: 1 / -1; order: 3; }
+    .sheet-row > .people { order: 4; grid-column: 1 / -1; }
+  }
+
+  /* the groove: a choice of four pressed into the paper, a cotton card riding to the chosen stop */
+  .groove { display: flex; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--radius-groove); background: var(--color-paper-2); box-shadow: var(--press-groove); overflow-x: auto; scrollbar-width: none; }
+  .groove [role="tab"] { flex: 1 0 auto; min-height: 48px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-stock); background: transparent; color: var(--color-ink); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+  .groove [role="tab"]:hover { background: color-mix(in oklab, var(--color-cotton) 50%, transparent); }
+  .groove [role="tab"]:active { background: var(--color-paper-3); }
+  .groove [role="tab"][aria-selected="true"] { background-color: var(--color-cotton); background-image: var(--tex-cotton); box-shadow: var(--edge-stock), var(--cast-stock); }
+
+  /* the register: a table on cotton, horizontal rules only */
+  .register { width: 100%; border-collapse: collapse; }
+  .register caption { caption-side: bottom; text-align: left; padding-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+  .register th { font-size: var(--text-sm); font-weight: 500; text-align: left; color: var(--color-muted); padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); white-space: nowrap; }
+  .register td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); vertical-align: baseline; }
+  .register tbody tr:last-child td { border-bottom: 0; }
+  .register td:first-child { font-weight: 600; font-size: var(--text-title); letter-spacing: -0.02em; white-space: nowrap; }
   @media (max-width: 40rem) {
     .register thead { display: none; }
     .register tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+    .register tbody tr:last-child { border-bottom: 0; }
     .register td { padding: 0; border: 0; }
     .register td[data-label]::before { content: attr(data-label) ": "; color: var(--color-muted); }
     .register td.wide { grid-column: 1 / -1; }
   }
 
-  /* spec register as a definition list */
-  .spec { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); }
-  .spec dt, .spec dd { margin: 0; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-  .spec dt { font-weight: 500; color: var(--color-muted); padding-right: var(--space-md); }
-  @media (max-width: 40rem) { .spec { grid-template-columns: minmax(0, 1fr); } .spec dt { border-bottom: 0; padding-bottom: 0; } }
+  /* spec rows on the board */
+  .spec { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gap-columns); }
+  .spec > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-board-type) 22%, transparent); }
+  .spec dt { font-weight: 500; color: var(--color-board-muted); }
+  .spec dd { margin: 0; }
+  @media (min-width: 60rem) { .spec { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .spec > div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (max-width: 40rem) { .spec > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
+
+  /* cells on the board, parted by vertical hairlines */
+  .board-cells > li { padding-top: var(--space-lg); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-board-type) 22%, transparent); }
+  @media (min-width: 48rem) {
+    .board-cells > li { padding: 0 var(--space-xl); border-top: 0; border-left: var(--rule-hair) solid color-mix(in oklab, var(--color-board-type) 22%, transparent); }
+    .board-cells > li:first-child { padding-left: 0; border-left: 0; }
+    .board-cells > li:last-child { padding-right: 0; }
+  }
+
+  /* the delivery slip: received, pressed into the stock */
+  .pressed { display: inline-block; padding: var(--space-2xs) var(--space-sm); border: 2px solid var(--color-paid); border-radius: var(--radius-input); color: var(--color-paid); font-weight: 600; font-size: var(--text-xl); letter-spacing: -0.01em; transform: rotate(-5deg); text-shadow: 0.5px 0.75px 0 color-mix(in oklab, var(--color-cotton) 80%, transparent); box-shadow: inset 0.5px 0.75px 0 color-mix(in oklab, var(--color-cotton) 80%, transparent); mix-blend-mode: multiply; }
 
   /* FAQ rows */
   .faq details { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-  .faq details:first-child { border-top: var(--rule-heavy) solid var(--color-rule); }
-  .faq summary { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-lg); cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.2; }
+  .faq details:first-child { border-top: var(--rule-hair) solid var(--color-rule); }
+  .faq summary { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-lg); cursor: pointer; list-style: none; font-weight: 600; font-size: var(--text-title); letter-spacing: -0.02em; line-height: 1.2; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font-family: var(--font-outlier); flex-shrink: 0; transition: transform var(--dur-short) var(--ease-out); }
+  .faq summary::after { content: "+"; flex-shrink: 0; font-weight: 400; color: var(--color-muted); transition: transform var(--dur-short) var(--ease-out); }
   .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq summary:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .faq summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--color-accent-2); }
   .faq details:not([open]) > div { display: none; }
   .faq details > div { padding-bottom: var(--space-lg); max-width: 65ch; }
 
-  /* pinned run: one sticky figure, panels scroll past it */
-  .pinned-figure img { transition: opacity var(--dur-long) var(--ease-out); }
-  .pinned-figure img:not(:first-child) { opacity: 0; }
-  .js .pinned-figure img { opacity: 0; }
-  .js .pinned-figure img.is-active { opacity: 1; }
-  @media (min-width: 60rem) { .pinned-figure { position: sticky; top: calc(var(--space-3xl) + var(--space-lg)); } }
+  /* index cards with an offset tab */
+  .card-tab { position: relative; padding: var(--space-xl) var(--space-lg) var(--space-lg); margin-top: var(--space-lg); }
+  .card-tab > .tab { position: absolute; top: calc(var(--space-lg) * -1); left: var(--space-lg); min-width: var(--space-2xl); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-stock) var(--radius-stock) 0 0; background-color: var(--color-cotton); background-image: var(--tex-cotton); box-shadow: var(--edge-stock); font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
 }
+
+/* the switcher hides its inactive panels only when script runs; unlayered so it beats the grid utility */
+.js .switch-panel:not([data-active]) { display: none; }
+html:not(.js) .groove { display: none; }

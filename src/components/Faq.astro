@@ -9,10 +9,10 @@ interface Props {
 const { heading, items } = Astro.props;
 ---
 
-<section id="faq" class="py-(--section-gap)">
-  <div class="wrap">
-    <h2 class="max-w-[24ch]">{heading}</h2>
-    <div class="faq mt-12">
+<section id="faq" class="bg-paper-2 py-(--section-gap)">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <h2 class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">{heading}</h2>
+    <div class="faq lg:col-span-7 lg:col-start-6">
       {items.map((f) => (
         <details>
           <summary>{f.q}</summary>

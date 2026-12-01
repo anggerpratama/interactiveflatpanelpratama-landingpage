@@ -1,5 +1,35 @@
 [
  {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Stat-Led",
+  "theme": "coral",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Corridor (/), Banner (/harga-interactive-flat-panel/)",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "product cutout natural, owner KEINONE photographs muted, JNE capture beside a built delivery slip",
+  "photos": [],
+  "entry": "src/styles/global.css",
+  "fingerprint": "corridor-price-tag/offer-price-sheet/split/switcher/spec-board/slip-showcase/faq-rows-beside-head",
+  "sections": [
+   "hero price tag on the sand desk",
+   "offer: cutout beside the cotton price sheet",
+   "split definition with a sourced figure",
+   "switcher in a pressed groove",
+   "spec board",
+   "delivery slip beside the JNE capture",
+   "faq rows beside a sticky head"
+  ],
+  "signature": "the opening price pressed into a cotton tag on the sand desk",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "KEINONE interactive flat panel landing and price page, Indonesian schools and offices, WhatsApp, owner palette orange sand mauve charcoal",
+  "date": "2026-12-01"
+ },
+ {
   "shape": "Marquee Hero",
   "theme": "blueprint",
   "axes": "mid/geometric-sans/neutral",

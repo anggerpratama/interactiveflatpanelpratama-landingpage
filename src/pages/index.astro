@@ -18,10 +18,10 @@ const description =
 const widest = Math.max(...sizes.map((s) => s.widthMm));
 
 const features = [
-  { title: '4K dan 20 titik sentuh', text: 'Resolusi 3840 × 2160 dengan sentuh inframerah 20 titik, jadi beberapa orang bisa menulis di layar bersamaan.', img: sentuh, alt: 'Tiga anak menggambar bersamaan di interactive flat panel KEINONE' },
-  { title: 'Android 14 tanpa laptop', text: 'RAM 8 GB dan penyimpanan 128 GB. Papan tulis, browser, dan file presentasi berjalan langsung di panel.', img: kolaborasi, alt: 'Dua orang menyusun rancangan di papan tulis digital KEINONE' },
-  { title: 'Kamera 48 MP dan 8 mikrofon', text: 'Rapat daring lewat Zoom, Google Meet, atau Microsoft Teams tanpa webcam tambahan.', img: konferensi, alt: 'Rapat video konferensi di ruang rapat dengan panel KEINONE' },
-  { title: 'Slot OPS dan port di depan', text: 'Butuh aplikasi Windows? Pasang modul OPS. USB Type-C, HDMI, dan USB 3.0 ada di sisi depan panel.', img: rapat, alt: 'Presentasi strategi pemasaran di ruang rapat memakai interactive flat panel' },
+  { tab: 'Layar sentuh', title: '4K dan 20 titik sentuh', text: 'Resolusi 3840 × 2160 dengan sentuh inframerah 20 titik, jadi beberapa orang bisa menulis di layar bersamaan.', img: sentuh, alt: 'Tiga anak menggambar bersamaan di interactive flat panel KEINONE' },
+  { tab: 'Android 14', title: 'Android 14 tanpa laptop', text: 'RAM 8 GB dan penyimpanan 128 GB. Papan tulis, browser, dan file presentasi berjalan langsung di panel.', img: kolaborasi, alt: 'Dua orang menyusun rancangan di papan tulis digital KEINONE' },
+  { tab: 'Rapat daring', title: 'Kamera 48 MP dan 8 mikrofon', text: 'Rapat daring lewat Zoom, Google Meet, atau Microsoft Teams tanpa webcam tambahan.', img: konferensi, alt: 'Rapat video konferensi di ruang rapat dengan panel KEINONE' },
+  { tab: 'OPS dan port', title: 'Slot OPS dan port di depan', text: 'Butuh aplikasi Windows? Pasang modul OPS. USB Type-C, HDMI, dan USB 3.0 ada di sisi depan panel.', img: rapat, alt: 'Presentasi strategi pemasaran di ruang rapat memakai interactive flat panel' },
 ];
 
 const faqs: FaqItem[] = [
@@ -79,127 +79,144 @@ const schema = [
 ---
 
 <Base title={title} description={description} schema={schema}>
-  <section class="border-b-2 border-rule">
-    <div class="wrap grid min-h-[calc(100dvh-4rem)] items-center gap-12 py-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-24">
-      <div class="min-w-0">
-        <h1 class="display-xl">Interactive Flat Panel KEINONE</h1>
-        <p class="lead mt-6">
-          Layar sentuh 4K untuk ruang kelas, kantor, dan ruang rapat.
-          <span class="price mt-10 block border-t border-rule pt-6 text-[length:var(--text-display-s)] leading-none">Mulai <span class="whitespace-nowrap">{juta(minPrice)}</span></span>
-          <small class="mt-2 block text-sm text-muted">Harga unit 55 inch, {site.priceDate}</small>
+  <section class="desk">
+    <div class="wrap grid min-h-[calc(100dvh-80px)] place-items-center py-16 max-md:min-h-0 max-md:py-14">
+      <div class="flex w-full max-w-4xl flex-col items-center text-center">
+        <h1 class="mx-auto">Interactive Flat Panel KEINONE</h1>
+        <p class="lead mx-auto mt-5">Layar sentuh 4K untuk ruang kelas, kantor, dan ruang rapat.</p>
+        <p class="stock tag mt-10 max-w-full">
+          <span class="tag-word block">Mulai</span>
+          <span class="price-figure mt-2">{juta(minPrice)}</span>
+          <small class="mt-4 block text-sm muted">Harga unit 55 inch, {site.priceDate}</small>
         </p>
-        <div class="mt-6 flex flex-wrap gap-3">
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
           <a class="btn btn--primary" href={wa('HERO')} rel="noopener">Minta penawaran</a>
           <a class="btn" href="#harga">Harga per ukuran</a>
         </div>
       </div>
-      <figure class="fig mx-auto w-full max-w-md bg-paper-2 p-6 lg:max-w-none">
-        <Image src={stand} alt="Interactive flat panel KEINONE di atas stand beroda" widths={[420, 653]} sizes="(min-width: 64rem) 30vw, 90vw" class="mx-auto h-auto w-auto object-contain lg:h-[min(62dvh,600px)]" loading="eager" fetchpriority="high" />
-      </figure>
     </div>
   </section>
 
-  <section id="harga" class="bg-paper-2 py-(--section-gap-s)">
+  <section id="harga" class="py-(--section-gap)">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 class="lg:col-span-7">Harga interactive flat panel per ukuran</h2>
-        <p class="text-muted lg:col-span-4 lg:col-start-9">Lebar panel digambar sesuai skala. Harga unit {site.priceDate}, belum PPN, ongkir, dan instalasi.</p>
+        <p class="muted lg:col-span-4 lg:col-start-9">Lebar panel digambar sesuai skala. Harga unit {site.priceDate}, belum PPN, ongkir, dan instalasi.</p>
       </div>
-      <ol class="mt-16 border-t-2 border-rule">
-        {sizes.map((s) => (
-          <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 border-b border-rule-2 py-6 lg:grid-cols-12">
-            <span class="price text-[length:var(--text-title)] lg:col-span-2">{s.inch} inch</span>
-            <span class="price text-right text-[length:var(--text-title)] lg:order-last lg:col-span-2">{juta(s.price)}</span>
-            <div class="col-span-2 lg:col-span-6">
-              <span class="num mb-3 block text-sm">{s.widthMm.toLocaleString('id-ID')} mm</span>
-              <div class="dim" style={`width: ${((s.widthMm / widest) * 100).toFixed(1)}%`} role="img" aria-label={`Lebar panel ${s.inch} inch: ${s.widthMm} mm`}></div>
-            </div>
-            <span class="col-span-2 text-sm text-muted lg:col-span-2">{s.people} orang</span>
-          </li>
-        ))}
-      </ol>
-      <div class="mt-10 flex flex-wrap items-center justify-between gap-6">
-        <p class="text-muted">Stand dijual terpisah. Faktor harga dan biaya tambahan ada di halaman harga.</p>
-        <a class="btn" href="/harga-interactive-flat-panel/">Rincian harga dan biaya</a>
+      <div class="mt-16 grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+        <figure class="lg:col-span-4">
+          <Image src={stand} alt="Interactive flat panel KEINONE di atas stand beroda" widths={[420, 653]} sizes="(min-width: 64rem) 28vw, 80vw" class="cutout mx-auto h-auto max-h-[600px] w-auto" />
+        </figure>
+        <div class="lg:col-span-8">
+          <ol class="stock sheet">
+            {sizes.map((s) => (
+              <li class="sheet-row">
+                <span class="price text-title">{s.inch} inch</span>
+                <span class="bar-cell">
+                  <span class="num block text-sm muted">{s.widthMm.toLocaleString('id-ID')} mm</span>
+                  <span class="bar mt-2 block" style={`width: ${((s.widthMm / widest) * 100).toFixed(1)}%`} role="img" aria-label={`Lebar panel ${s.inch} inch: ${s.widthMm} mm`}></span>
+                </span>
+                <span class="people text-sm muted">{s.people} orang</span>
+                <span class="num text-right text-title">{juta(s.price)}</span>
+              </li>
+            ))}
+          </ol>
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
+            <p class="muted">Stand dijual terpisah. Faktor harga dan biaya tambahan ada di halaman harga.</p>
+            <a class="btn" href="/harga-interactive-flat-panel/">Rincian harga dan biaya</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="py-(--section-gap)">
-    <div class="wrap grid items-center gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-6">
+  <section class="bg-paper-2 py-(--section-gap-l)">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-6 lg:col-start-7 lg:row-start-1">
         <h2>Apa itu interactive flat panel?</h2>
         <p class="mt-6">
           Interactive flat panel (IFP) adalah layar sentuh interaktif berukuran besar, umumnya 55 sampai 98 inch, yang menggabungkan papan tulis digital, layar presentasi, komputer Android, dan perangkat video konferensi dalam satu unit. Orang juga menyebutnya interactive display atau papan interaktif digital.
         </p>
         <p class="mt-10 border-t border-rule pt-6">
           <span class="price block text-[length:var(--text-display-s)] leading-none">96,9%</span>
-          <small class="mt-2 block text-sm text-muted">siswa merespons positif papan interaktif di kelas, menurut survei di <a class="link" href="https://doi.org/10.21009/JIV.1901.3" rel="noopener">Jurnal Ilmiah VISI, 2024</a>.</small>
+          <small class="mt-3 block text-sm muted">siswa merespons positif papan interaktif di kelas, menurut survei di <a class="link" href="https://doi.org/10.21009/JIV.1901.3" rel="noopener">Jurnal Ilmiah VISI, 2024</a>.</small>
         </p>
       </div>
-      <div class="fig lg:col-span-5 lg:col-start-8">
-        <div data-slot="kelas" data-alt="Interactive flat panel di ruang kelas sekolah" class="aspect-[4/5]">
+      <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+        <div data-slot="kelas" data-alt="Interactive flat panel di ruang kelas sekolah" class="aspect-[4/5] rounded-card">
           <Image src={kelas} alt="Guru menjelaskan materi budaya Nusantara di interactive flat panel KEINONE" widths={[480, 600]} sizes="(min-width: 64rem) 35vw, 90vw" />
         </div>
       </div>
     </div>
   </section>
 
-  <section class="border-y-2 border-rule py-(--section-gap)">
+  <section class="py-(--section-gap)">
     <div class="wrap">
       <h2 class="max-w-[24ch]">Yang ada di setiap panel KEINONE</h2>
-      <div class="mt-16 grid gap-12 lg:grid-cols-12">
-        <div class="fig pinned-figure self-start lg:col-span-6" data-slot="fitur" data-alt="Interactive flat panel KEINONE dipakai bekerja" style="aspect-ratio: 4 / 3">
-          {features.map((f, i) => <Image src={f.img} alt={f.alt} widths={[560, 1124]} sizes="(min-width: 64rem) 45vw, 90vw" data-step={i} class={i === 0 ? 'is-active' : undefined} />)}
-        </div>
-        <div class="lg:col-span-5 lg:col-start-8">
-          {features.map((f, i) => (
-            <div class="pinned-panel border-t border-rule py-10 lg:min-h-[55dvh]" data-step={i}>
-              <h3>{f.title}</h3>
-              <p class="mt-4 text-muted">{f.text}</p>
-            </div>
-          ))}
-        </div>
+      <div class="groove mt-12" role="tablist" aria-label="Fitur panel KEINONE">
+        {features.map((f, i) => (
+          <button type="button" role="tab" id={`fitur-tab-${i}`} aria-controls={`fitur-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{f.tab}</button>
+        ))}
       </div>
+      {features.map((f, i) => (
+        <div class="switch-panel mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-8" id={`fitur-${i}`} role="tabpanel" aria-labelledby={`fitur-tab-${i}`} data-active={i === 0 ? '' : undefined}>
+          <div class="lg:col-span-8">
+            <div data-slot={`fitur-${i}`} data-alt="Interactive flat panel KEINONE dipakai bekerja" class="aspect-[16/10] rounded-card">
+              <Image src={f.img} alt={f.alt} widths={[560, 1124]} sizes="(min-width: 64rem) 60vw, 90vw" />
+            </div>
+          </div>
+          <div class="lg:col-span-4">
+            <h3>{f.title}</h3>
+            <p class="mt-4 muted">{f.text}</p>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section id="spesifikasi" class="py-(--section-gap)">
+  <section id="spesifikasi" class="board py-(--section-gap)">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 class="lg:col-span-7">Spesifikasi KEINONE seri LG6780</h2>
-        <p class="text-muted lg:col-span-4 lg:col-start-9">Sama untuk keenam ukuran, dari datasheet KEINONE {site.priceDate}.</p>
+        <p class="muted lg:col-span-4 lg:col-start-9">Sama untuk keenam ukuran, dari datasheet KEINONE {site.priceDate}.</p>
       </div>
-      <dl class="spec mt-16 border-t-2 border-rule">
+      <dl class="spec mt-14">
         {specs.map(([k, v]) => (
-          <>
+          <div>
             <dt>{k}</dt>
             <dd>{v}</dd>
-          </>
+          </div>
         ))}
       </dl>
     </div>
   </section>
 
-  <section class="bg-paper-3 py-(--section-gap-s)">
+  <section class="py-(--section-gap-s)">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 class="lg:col-span-7">Dikirim dari Jakarta ke Tulungagung</h2>
-        <p class="text-muted lg:col-span-4 lg:col-start-9">Contoh pengiriman satu unit KEINONE lewat JNE, Oktober 2026.</p>
+        <p class="muted lg:col-span-4 lg:col-start-9">Contoh pengiriman satu unit KEINONE lewat JNE, Oktober 2026.</p>
       </div>
-      <dl class="mt-12 grid grid-cols-2 gap-6 border-t-2 border-rule pt-6 md:grid-cols-4">
-        <div><dt class="text-sm text-muted">Rute</dt><dd class="m-0 mt-1">Jakarta Utara ke Tulungagung</dd></div>
-        <div><dt class="text-sm text-muted">Dikirim</dt><dd class="num m-0 mt-1">26-10-2026</dd></div>
-        <div><dt class="text-sm text-muted">Diterima</dt><dd class="num m-0 mt-1">29-10-2026</dd></div>
-        <div><dt class="text-sm text-muted">Isi paket</dt><dd class="m-0 mt-1">IFP dan bracket, <span class="num">138,38 kg</span></dd></div>
-      </dl>
-      <figure class="mt-12">
-        <div class="fig" data-slot="pengiriman" data-alt="Bukti pelacakan pengiriman" style="aspect-ratio: 2340 / 860">
-          <Image src={pengiriman} alt="Pelacakan JNE: layanan JTR dari Jakarta Utara ke Tulungagung, diterima 29-10-2026, 1 koli 138,38 kg berisi IFP dan bracket" widths={[800, 1600, 2340]} sizes="(min-width: 90rem) 1312px, 95vw" />
+      <div class="mt-14 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <div class="stock relative p-8 lg:col-span-4">
+          <span class="pressed absolute top-8 right-6" aria-hidden="true">Diterima</span>
+          <dl class="grid gap-5">
+            <div><dt class="text-sm muted">Rute</dt><dd class="m-0 mt-1 pr-28">Jakarta Utara ke Tulungagung</dd></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><dt class="text-sm muted">Dikirim</dt><dd class="num m-0 mt-1">26-10-2026</dd></div>
+              <div><dt class="text-sm muted">Diterima</dt><dd class="num m-0 mt-1">29-10-2026</dd></div>
+            </div>
+            <div><dt class="text-sm muted">Isi paket</dt><dd class="m-0 mt-1">IFP dan bracket, <span class="num">138,38 kg</span></dd></div>
+          </dl>
+          <a class="btn mt-8" href={wa('KIRIM', 'Halo CV. Galaksi Mitra Pratama, saya ingin tahu ongkos kirim interactive flat panel KEINONE ke kota saya.')} rel="noopener">Tanyakan ongkir</a>
         </div>
-        <figcaption class="mt-3 text-sm text-muted">Pelacakan JNE. Nomor resi dan data penerima tidak ditampilkan.</figcaption>
-      </figure>
-      <a class="btn mt-10" href={wa('KIRIM', 'Halo CV. Galaksi Mitra Pratama, saya ingin tahu ongkos kirim interactive flat panel KEINONE ke kota saya.')} rel="noopener">Tanyakan ongkir</a>
+        <figure class="lg:col-span-8">
+          <div data-slot="pengiriman" data-alt="Bukti pelacakan pengiriman" class="rounded-card" style="aspect-ratio: 2340 / 860">
+            <Image src={pengiriman} alt="Pelacakan JNE: layanan JTR dari Jakarta Utara ke Tulungagung, diterima 29-10-2026, 1 koli 138,38 kg berisi IFP dan bracket" widths={[800, 1600, 2340]} sizes="(min-width: 90rem) 864px, 95vw" />
+          </div>
+          <figcaption class="mt-3 text-sm muted">Pelacakan JNE. Nomor resi dan data penerima tidak ditampilkan.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -207,17 +224,24 @@ const schema = [
 </Base>
 
 <script>
-  // Pinned run: the panel nearest the middle of the screen picks the picture in the sticky frame.
-  const imgs = document.querySelectorAll<HTMLImageElement>('.pinned-figure img');
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const step = (e.target as HTMLElement).dataset.step;
-        imgs.forEach((img) => img.classList.toggle('is-active', img.dataset.step === step));
-      }
-    },
-    { rootMargin: '-45% 0px -45% 0px' },
-  );
-  document.querySelectorAll('.pinned-panel').forEach((p) => io.observe(p));
+  // Feature switcher: the groove's tabs pick the panel; without script every panel shows.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.groove [role="tab"]'));
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls') ?? '')?.toggleAttribute('data-active', on);
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+    });
+  });
 </script>

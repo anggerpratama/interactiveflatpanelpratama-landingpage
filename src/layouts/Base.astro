@@ -1,7 +1,8 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import '../styles/global.css';
-import logo from '../assets/logo-keinone.webp';
+import wordmark from '../assets/logo-ifp-pratama-wordmark.png';
+import logoFull from '../assets/logo-ifp-pratama.png';
 import ogSource from '../assets/keinone-ifp-stand.png';
 import { site, wa } from '../data/site';
 
@@ -16,6 +17,8 @@ const { title, description, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: ogSource, format: 'png' });
 const ogUrl = new URL(og.src, Astro.site).href;
+const logoImage = await getImage({ src: logoFull, format: 'png', width: 512 });
+const logoUrl = new URL(logoImage.src, Astro.site).href;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -23,6 +26,7 @@ const organization = {
   '@id': `${site.url}/#organization`,
   name: site.company,
   url: site.companyUrl,
+  logo: logoUrl,
   telephone: site.phoneE164,
   contactPoint: { '@type': 'ContactPoint', telephone: site.phoneE164, contactType: 'sales', availableLanguage: 'Indonesian' },
 };
@@ -46,23 +50,27 @@ const year = new Date().getFullYear();
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#123063" />
+    <meta name="theme-color" content="#F7EBDA" />
+    <link rel="preload" href="/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     {[organization, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class="overflow-x-clip">
-    <header class="slab">
-      <nav class="wrap flex min-h-16 items-center justify-between gap-6" aria-label="Utama">
-        <a href="/" class="plate" aria-label="Interactive Flat Panel Pratama, beranda">
-          <Image src={logo} alt="KEINONE" width={40} height={40} loading="eager" />
+    <header class="masthead">
+      <nav class="wrap" aria-label="Utama">
+        <div class="flex items-center gap-8 max-md:hidden">
+          <a href="/harga-interactive-flat-panel/" class="navlink">Harga</a>
+          <a href="/#spesifikasi" class="navlink">Spesifikasi</a>
+        </div>
+        <a href="/" class="plate justify-self-center max-md:justify-self-start" aria-label="Interactive Flat Panel Pratama, beranda">
+          <Image src={wordmark} alt="Interactive Flat Panel Pratama" width={176} height={44} densities={[1.5, 2]} loading="eager" class="h-9 w-auto md:h-11" />
         </a>
-        <div class="flex items-center gap-6 text-sm">
-          <a href="/harga-interactive-flat-panel/" class="max-sm:hidden">Harga</a>
-          <a href="/#spesifikasi" class="max-md:hidden">Spesifikasi</a>
-          <a href="/#faq" class="max-md:hidden">FAQ</a>
+        <div class="flex items-center justify-end gap-8">
+          <a href="/#faq" class="navlink max-md:hidden">FAQ</a>
           <a href={wa('NAV')} class="btn" rel="noopener">WhatsApp</a>
         </div>
       </nav>
@@ -72,18 +80,23 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="border-t-2 border-rule bg-paper-3 py-16">
-      <div class="wrap grid gap-8 md:grid-cols-12">
-        <p class="md:col-span-7">
-          Dikelola oleh <a class="link" href={site.companyUrl} rel="noopener">{site.company}</a>, penjual interactive flat panel KEINONE.
-          WhatsApp <a class="link num whitespace-nowrap" href={wa('FOOTER')} rel="noopener">{site.phoneDisplay}</a>. Harga per {site.priceDate}, dapat berubah.
-        </p>
-        <ul class="flex flex-col gap-3 text-sm md:col-span-4 md:col-start-9">
+    <footer class="bg-paper-3 py-(--section-gap-s)">
+      <div class="wrap grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <span class="plate p-3">
+            <Image src={logoFull} alt="Interactive Flat Panel Pratama" width={168} height={168} densities={[1.5, 2]} class="h-auto w-32 md:w-40" />
+          </span>
+        </div>
+        <div class="flex flex-col gap-4 md:col-span-5 md:col-start-5">
+          <p class="lead">Dikelola oleh <a class="link" href={site.companyUrl} rel="noopener">{site.company}</a>, penjual interactive flat panel KEINONE.</p>
+          <p>WhatsApp <a class="link num whitespace-nowrap" href={wa('FOOTER')} rel="noopener">{site.phoneDisplay}</a>. Harga per {site.priceDate}, dapat berubah.</p>
+        </div>
+        <ul class="flex flex-col gap-3 md:col-span-3 md:col-start-10">
           <li><a class="link whitespace-nowrap" href="/">Interactive flat panel KEINONE</a></li>
           <li><a class="link whitespace-nowrap" href="/harga-interactive-flat-panel/">Harga interactive flat panel</a></li>
           <li><a class="link whitespace-nowrap" href={site.companyUrl} rel="noopener">{site.company}</a></li>
         </ul>
-        <p class="text-sm text-muted md:col-span-12">© {year} {site.company}. KEINONE adalah merek dagang milik pemiliknya.</p>
+        <p class="border-t border-rule-2 pt-6 text-sm muted md:col-span-12">© {year} {site.company}. KEINONE adalah merek dagang milik pemiliknya.</p>
       </div>
     </footer>
   </body>

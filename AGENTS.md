@@ -52,6 +52,7 @@ Everything here comes from task `GC-NHHWGO28FNG0` and the owner's replies on 202
 | Fact | Value | Source |
 | --- | --- | --- |
 | Brand on the site | KEINONE only. Never mention or link other panel brands (MAXHUB, Samsung, Horion, ViewSonic, ...) | Owner |
+| Site logo and palette | Owner logo `logo1` (`src/assets/logo-ifp-pratama.png`; wordmark crop in the masthead, mark crop as favicon). Palette `#FF9808` `#ECCEA8` `#A98585` `#494848`. The KEINONE logo is not shown | Owner (Rev 3, 2026-12-01) |
 | Seller | CV. Galaksi Mitra Pratama, name links to `https://www.galaksimitrapratama.com/` | Owner |
 | Contact | WhatsApp `+62 812-5268-5895` (`wa.me/6281252685895`). No form, no email | Owner |
 | Prices | SRP only, from `Assets/2. Harga SRP KEINONE November 2026.jpg`, always shown with their date | Owner |
@@ -103,7 +104,7 @@ Copy rules (project skill `penulis-artikel-seo`, Hallmark gate 19):
 ifp-landingpage/
 ├── astro.config.mjs          site URL, trailing slash, sitemap, Tailwind vite plugin
 ├── package.json              scripts: dev, build, preview, check
-├── public/                   favicon.png, robots.txt (copied as-is)
+├── public/                   favicon.png, robots.txt, fonts/ (General Sans woff2), textures/ (paper SVGs); copied as-is
 ├── src/
 │   ├── assets/               images the pages use (optimized by astro:assets at build)
 │   ├── components/Faq.astro  FAQ rows (<details>), shared by both pages
@@ -126,7 +127,7 @@ ifp-landingpage/
 - Tailwind CSS 4.3 through `@tailwindcss/vite` (no `tailwind.config`; the theme lives in `src/styles/global.css`)
 - `@astrojs/sitemap`; `@astrojs/check` + TypeScript 6 for `npm run check`
 - Images through `astro:assets` (`<Image>`, `getImage`), processed by sharp at build
-- Fonts from Google Fonts: Chakra Petch 600, IBM Plex Sans 400/500, IBM Plex Mono 500
+- Fonts: General Sans 400/500/600 self-hosted in `public/fonts/` (Fontshare, ITF Free Font License, `@font-face` in `global.css`); Geist Mono 400 from Google Fonts for figures in columns
 - Node 22.23.4 or newer (Astro 7 engine requirement)
 
 Don't add a dependency without asking the owner.
@@ -145,18 +146,29 @@ npm run check      # astro check (types and .astro diagnostics)
 
 ---
 
-## 6. Design system (Hallmark, Blueprint theme)
+## 6. Design system (Hallmark, Coral theme, owner palette)
 
-The site was built with the `hallmark` skill. Theme: **Blueprint, cyanotype sheet**: a Prussian-blue page (hue moved to 260 to match the KEINONE logo blue), white line ink, Chakra Petch uppercase heads, IBM Plex Sans body, IBM Plex Mono only for measurements, square keylines, no radius, no shadows.
+Rev 3 (task `GC-NHHWGO28FNG0`, 2026-12-01) redesigned the site with the `hallmark` skill. Theme: **Coral**, stationery on a desk lit from the left, filled with the owner palette: a sand desk and paper, cotton stock cards casting to the right, letterpress card buttons, one charcoal board band per page, General Sans heads and body, Geist Mono only for figures in columns.
 
-- **Tokens first.** Every colour and font is a token in `src/styles/tokens.css`, mapped to Tailwind names in `@theme inline` (`bg-paper`, `bg-paper-2`, `bg-paper-3`, `text-ink`, `text-muted`, `border-rule`, `border-rule-2`, `font-display`, `font-mono`). Tailwind's default palette is switched off; never write a colour literal in a class or style.
+| Role | Token | Value | Use |
+| --- | --- | --- | --- |
+| Paper | `--color-paper` | `#F7EBDA` (tint of `#ECCEA8`) | page background |
+| Desk, bands | `--color-desk`, `--color-paper-3` | `#ECCEA8` | hero desk, footer |
+| Ink | `--color-ink` | `#494848` | text (7.75:1 on paper) |
+| Primary | `--color-accent` + `--color-accent-ink` | `#FF9808` + `#2E2D2D` | the one primary button per page (6.37:1) |
+| Muted | `--color-muted` | `#6E5252` (shade of `#A98585`) | secondary text (4.67:1 on sand) |
+| Rules, bars | `--color-rule`, `--color-mauve` | `#A98585` | hairlines and the to-scale width bars, never text |
+| Board | `--color-board` + `--color-board-type` | `#494848` + `#F7EBDA` | the spec band and the cost band |
+
+- **Contrast refusals:** white on orange (2.15:1), orange on sand (1.43:1) and mauve on sand (2.19:1) fail. Orange is never text on a light surface; mauve is never text.
+- **Tokens first.** Every colour and font is a token in `src/styles/tokens.css`, an `@theme static` block, so each is a utility (`bg-paper`, `bg-paper-2`, `bg-paper-3`, `text-ink`, `border-rule`, `border-rule-2`, `rounded-card`, `text-title`, `text-display-s`). `--color-*: initial` switches the Tailwind palette off; never write a colour literal in a class or style.
 - **Container:** use `.wrap` (capped at 1440px, gutters from `--gutter`). Tailwind owns `.container`, which has no gutters.
-- **Section spacing:** `py-(--section-gap)` or `py-(--section-gap-s)`; these tokens shrink on tablets and phones.
-- **Components** in `global.css`: `.btn` / `.btn--primary` (one filled primary per page), `.fig` (double keyline), `.dim` (dimension string, measures a real width), `.register` (keylined table that restacks on phones), `.spec` (definition-list register), `.faq`, `.pinned-figure`.
-- **Photographs** inside a `data-slot` get the cyanotype treatment from `base.css`. The hero product photo stays in natural colour.
-- **The KEINONE red** appears only in the logo, on its light plate in the nav: a red fill on the blue sheet is the second colour the theme refuses.
-- **The stamp** at the top of `global.css` records the theme, shape, waivers and dismissals. Keep it as the first lines of the file and update it when the design changes.
-- `src/styles/tokens.css` and `base.css` come from `theme.mjs scaffold`; change tokens there, append rules in `global.css`.
+- **Section spacing:** `py-(--section-gap)`, `py-(--section-gap-s)` or `py-(--section-gap-l)`; these tokens shrink on tablets and phones.
+- **Components** in `global.css`: `.desk`, `.stock` (cotton card), `.board`, `.plate` (white card for the logo), `.btn` / `.btn--primary` (one primary per page), `.tag` (price tag with a punched hole), `.sheet` + `.sheet-row` + `.bar` (price sheet, widths to scale), `.groove` + `.switch-panel` (feature switcher), `.register` (table that restacks on phones), `.spec`, `.board-cells`, `.pressed` (the stamped "Diterima"), `.faq`, `.card-tab`, `.masthead`.
+- **Photographs** inside a `data-slot` get the muted treatment from `base.css`. The product cutout stays in natural colour with a drop shadow (`.cutout`).
+- **The logo** is the owner's file on a white `.plate`, never recoloured or redrawn. The KEINONE logo is not used.
+- **The stamp** at the top of `global.css` records the theme, shape, waivers, answers and dropped items. Keep it as the first lines of the file and update it when the design changes. Brand spec: `.hallmark/brand-spec.md`.
+- `src/styles/tokens.css` and `base.css` come from `theme.mjs scaffold coral`; change tokens there, append rules in `global.css`. Rules that must beat a Tailwind utility (the switcher's hide rule) sit unlayered at the end of `global.css`.
 
 ---
 
@@ -168,7 +180,7 @@ The site was built with the `hallmark` skill. Theme: **Blueprint, cyanotype shee
 | Contact or company | `site` in `src/data/site.ts` |
 | Specs | `specs` in `src/data/site.ts` |
 | FAQ | the `faqs` array in each page's frontmatter (HTML strings; `FAQPage` JSON-LD strips the tags) |
-| New image | copy into `src/assets/`, check it for personal data, use `<Image>` with `widths` and `sizes`; inside a `data-slot` for the cyanotype look |
+| New image | copy into `src/assets/`, check it for personal data, use `<Image>` with `widths` and `sizes`; inside a `data-slot` for the muted look |
 | New page | one keyword cluster per page (section 2), `Base` layout with `title`, `description`, `schema`; link it from the footer list in `Base.astro` |
 
 ---
