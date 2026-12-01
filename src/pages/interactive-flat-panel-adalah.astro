@@ -131,7 +131,7 @@ const schema = [
 ---
 
 <Base title={title} description={description} schema={schema}>
-  <section class="desk pt-24 pb-16">
+  <section class="subpage-hero">
     <div class="wrap">
       <nav aria-label="Breadcrumb" class="text-sm muted">
         <ol class="flex gap-2">
@@ -140,25 +140,25 @@ const schema = [
           <li aria-current="page">Interactive flat panel adalah</li>
         </ol>
       </nav>
-      <h1 class="mt-8">Interactive Flat Panel Adalah: Pengertian dan Cara Kerja</h1>
-      <p class="lead mt-6">
+      <h1 class="mt-7 max-w-[21ch]" data-enter>Interactive Flat Panel Adalah: Pengertian dan Cara Kerja</h1>
+      <p class="lead mt-5 max-w-[62ch]">
         Interactive flat panel (IFP) adalah layar sentuh berukuran besar yang menggabungkan komputer, proyektor, papan tulis, dan sensor sentuh dalam satu perangkat. Di sekolah Indonesia, perangkat ini lebih dikenal sebagai papan interaktif digital atau panel interaktif digital. Artikel ini menjelaskan pengertian, komponen, cara kerja layar sentuhnya, kelebihan, dan cara memilih ukuran yang cocok dengan ruangan Anda.
       </p>
       <p class="mt-6 text-sm muted">Diperbarui 1 Desember 2026. Disusun oleh tim {site.company}, penjual interactive flat panel KEINONE.</p>
     </div>
   </section>
 
-  <div class="wrap grid gap-12 py-(--section-gap-s) lg:grid-cols-12 lg:gap-8">
-    <nav aria-label="Daftar isi" class="lg:sticky lg:top-28 lg:col-span-3 lg:self-start">
+  <div class="wrap grid gap-(--gap-columns) py-(--section-gap-s) lg:grid-cols-[minmax(0,1fr)_minmax(0,2.75fr)]">
+    <nav aria-label="Daftar isi" class="article-toc card lg:sticky lg:top-[calc(var(--header-height)+20px)] lg:self-start">
       <p class="font-semibold">Daftar isi</p>
-      <ol class="mt-4 flex flex-col gap-2 text-sm">
+      <ol class="mt-3 grid gap-x-5 text-sm sm:grid-cols-2 lg:grid-cols-1">
         {toc.map(([id, label]) => (
           <li><a class="link" href={`#${id}`}>{label}</a></li>
         ))}
       </ol>
     </nav>
 
-    <article class="flex flex-col gap-20 lg:col-span-8 lg:col-start-5">
+    <article class="article-copy flex min-w-0 flex-col gap-(--section-gap-s)">
       <section class="flex flex-col gap-5">
         <h2 id="pengertian">Apa itu interactive flat panel?</h2>
         <p>
@@ -177,8 +177,8 @@ const schema = [
         <p>
           Satu panel berisi beberapa perangkat yang biasanya dibeli terpisah. Tabel ini memakai KEINONE seri LG6780 sebagai contoh, dengan data dari datasheet KEINONE {site.priceDate}.
         </p>
-        <div class="stock sheet">
-          <table class="register">
+        <div class="card sheet">
+          <table class="register" role="table">
             <thead>
               <tr><th scope="col">Komponen</th><th scope="col">Fungsi</th><th scope="col">Contoh KEINONE LG6780</th></tr>
             </thead>
@@ -282,7 +282,7 @@ const schema = [
         <p>
           Lembar spesifikasi interactive flat panel memakai beberapa istilah yang sering membingungkan. Artinya sebagai berikut.
         </p>
-        <dl class="flex max-w-[65ch] flex-col gap-4">
+        <dl class="card flex max-w-[70ch] flex-col gap-4 p-5 sm:p-6">
           {glossary.map(([term, meaning]) => (
             <div>
               <dt class="font-semibold">{term}</dt>
@@ -297,8 +297,8 @@ const schema = [
         <p>
           Mulai dari ruangannya, bukan dari spesifikasi. Tabel ini menunjukkan jumlah orang dan luas ruang untuk tiap ukuran KEINONE. Angkanya perkiraan dari KEINONE.
         </p>
-        <div class="stock sheet">
-          <table class="register">
+        <div class="card sheet">
+          <table class="register" role="table">
             <thead>
               <tr><th scope="col">Ukuran</th><th scope="col">Kapasitas</th><th scope="col">Luas ruang</th><th scope="col">Cocok untuk</th></tr>
             </thead>

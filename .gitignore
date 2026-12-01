@@ -8,6 +8,7 @@ dist/
 /references/
 /docs
 /.claude
+/.codex
 
 # Environment and OS files
 .env
