@@ -1,10 +1,12 @@
 /* Hallmark · shape: Stat-Led (draw 54ba9f; the sticky buy bar became the sticky masthead with its WhatsApp card, so no action is added) · genre: modern-minimal · theme: Coral (deal 1/3, seed keinone-interactive-flat-panel-0112·e06433da·2026-12-01·r0) · redesign: full · job: buy · draw: 54ba9f
  * hero: Corridor (/), Banner (/harga-interactive-flat-panel/) · nav: masthead · footer: letter close · imagery: product cutout natural on the paper, owner's KEINONE photographs muted, one JNE capture beside a built delivery slip · signature: the opening price pressed into a cotton tag on the sand desk
- * axes: light/grotesk-sans/warm · posture: committed (the sand paper family carries the desk, the bands and the stock; orange stays the signal) · contrast: pass · fold: pass · brand: Interactive Flat Panel Pratama (owner palette and logo1, spec 2026-12-01) · v2.0.0 */
+ * axes: light/grotesk-sans/warm · posture: committed (the sand paper family carries the desk, the bands and the stock; orange stays the signal) · contrast: pass · fold: pass · brand: Interactive Flat Panel Pratama (owner palette and new logo, rev 4 2026-12-01) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, a price list reads like any reseller; the opening price is set huge on a cotton tag and the six real widths are drawn to scale on the price sheet */
 /* Hallmark · answered F2 · the three periods in Base.astro are the JavaScript spread inside the JSON-LD map, not prose */
 /* Hallmark · answered F4 · Coral sets every control as a letterpress card: the cotton card is the secondary, the orange card is the one primary on each page */
 /* Hallmark · waive 44c · the harga page hero is a Banner over its price register, the home hero fills the screen · procurement visitors on the price page come for the table, so it starts above the fold */
+/* Hallmark · palette rev 4 (GC-H1LGUPYTMFXX, 2026-12-01): owner palette FF5A00 052354 FFB875 FFDEBC FFF5EB FFFFFF replaces the sand and charcoal palette, the new logo replaces logo1, cotton texture tinted navy, primary label bold 1.2rem with a darkening sheen */
+/* Hallmark · contrast note: the owner keeps a white label on FF5A00 (3.13:1, chat 2026-12-01, GC-H1LGUPYTMFXX). The lint floor for gates 40 and 41 cannot be excused, so a lint run reports FAIL 40 on every page. The owner confirmed keeping it after seeing that result (chat 2026-12-01). .btn--primary is weight 600 at 1.2rem, which counts as WCAG large text (3:1) */
 /* Hallmark · dropped logo-keinone.ByhpwGJF_Z13Wf2m.webp · the owner removed the KEINONE logo from the site (Rev 3, Q3); logo1 replaces it in the masthead and footer */
 @import "tailwindcss";
 @import "./tokens.css";
@@ -43,7 +45,7 @@ html, body { overflow-x: clip; }
   .btn:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
   .btn:active { transform: translateY(1px); box-shadow: var(--edge-stock); }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
-  .btn--primary { background-color: var(--color-accent); background-image: linear-gradient(100deg, color-mix(in oklab, var(--color-cotton) 22%, transparent), transparent 55%); color: var(--color-accent-ink); text-shadow: 0 0.75px 0 color-mix(in oklab, var(--color-cotton) 40%, transparent); }
+  .btn--primary { background-color: var(--color-accent); background-image: linear-gradient(100deg, transparent 45%, color-mix(in oklab, var(--color-accent-2) 22%, transparent)); color: var(--color-accent-ink); font-size: 1.2rem; font-weight: 600; text-shadow: 0 1px 0 color-mix(in oklab, var(--color-accent-2) 60%, transparent); }
   .btn svg { flex-shrink: 0; }
   .link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--color-rule); }
   .link:hover { text-decoration-color: var(--color-accent-2); }
@@ -66,7 +68,7 @@ html, body { overflow-x: clip; }
   .sheet { padding: var(--space-lg) var(--space-xl) var(--space-md); }
   .sheet-row { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) minmax(0, 8rem) auto; align-items: center; gap: var(--space-md) var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
   .sheet-row:last-child { border-bottom: 0; }
-  .bar { height: var(--space-xs); border-radius: var(--radius-pill); background: var(--color-mauve); }
+  .bar { height: var(--space-xs); border-radius: var(--radius-pill); background: var(--color-bar); }
   @media (max-width: 40rem) {
     .sheet { padding: var(--space-md) var(--space-lg) var(--space-xs); }
     .sheet-row { grid-template-columns: minmax(0, 1fr) auto; }

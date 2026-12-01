@@ -2,7 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
-import { site, wa, juta, sizes, specs, minPrice, maxPrice, type Faq as FaqItem } from '../data/site';
+import { site, wa, juta, sizes, specs, minPrice, type Faq as FaqItem } from '../data/site';
 import stand from '../assets/keinone-ifp-stand.png';
 import kelas from '../assets/ifp-ruang-kelas.jpg';
 import rapat from '../assets/ifp-ruang-rapat.jpg';
@@ -10,24 +10,68 @@ import sentuh from '../assets/ifp-multi-sentuh.jpg';
 import kolaborasi from '../assets/ifp-kolaborasi.jpg';
 import konferensi from '../assets/ifp-video-konferensi.jpg';
 import pengiriman from '../assets/pengiriman-tulungagung.png';
+import instalasiRapat from '../assets/instalasi-ruang-rapat.jpg';
+import instalasiKelas from '../assets/instalasi-ruang-kelas.jpg';
+import instalasiDinding from '../assets/instalasi-ruang-rapat-dinding.jpg';
+import instalasiKerja from '../assets/instalasi-ruang-kerja.jpg';
 
-const title = 'Interactive Flat Panel KEINONE 4K, Mulai Rp21,9 Juta';
+const title = 'Interactive Flat Panel KEINONE, Garansi 2 Tahun';
 const description =
-  'Interactive flat panel KEINONE 55 sampai 98 inch: layar sentuh 4K 20 titik, Android 14, kamera 48 MP. Harga mulai Rp21,9 juta. Konsultasi lewat WhatsApp.';
+  'Interactive flat panel atau papan interaktif digital KEINONE 55 sampai 98 inch: layar sentuh 4K 20 titik, Android 14, garansi 2 tahun. Melayani Jabodetabek.';
 
 const widest = Math.max(...sizes.map((s) => s.widthMm));
 
+const sources = {
+  uin: 'http://repository.uinfasbengkulu.ac.id/7259/1/BAB%20II.pdf',
+  program: 'https://puslapdik.kemendikdasmen.go.id/belajar-melalui-panel-interaktif-digital-lebih-cepat-interaktif-dan-menyenangkan/',
+  ika: 'https://unars.ac.id/ojs/index.php/pgsdunars/article/download/7524/5831/',
+};
+
+const uses = [
+  {
+    title: 'Sekolah dan kampus',
+    text: `Pemerintah membagikan panel interaktif digital ke sekolah lewat program Kemendikdasmen. Per 16 November 2025, lebih dari 173 ribu sekolah sudah menerimanya, dari target 288.865 sekolah (<a class="link" href="${sources.program}" rel="noopener">Puslapdik Kemendikdasmen</a>). Guru memutar video dan membuka presentasi bersamaan, murid menjawab soal di layar. Isinya bisa berupa teks, video, audio, gamifikasi, bahkan augmented reality. Kelas berisi 20 sampai 40 siswa paling pas memakai 85 atau 86 inch.`,
+  },
+  {
+    title: 'Kantor dan ruang rapat',
+    text: 'Rapat daring lewat Zoom, Google Meet, atau Microsoft Teams berjalan dari Android bawaan atau modul OPS Windows, dengan kamera 48 MP dan 8 mikrofon di panel. Peserta menyambungkan laptop lewat HDMI atau USB Type-C, atau berbagi layar lewat Wi-Fi tanpa kabel. Ruang rapat untuk 10 sampai 20 orang cukup dengan 65 atau 75 inch.',
+  },
+  {
+    title: 'Aula dan ruang pelatihan',
+    text: 'Ruang pelatihan untuk 20 sampai 40 orang cocok dengan 85 atau 86 inch. Aula, ruang kuliah, dan boardroom besar untuk 30 sampai 60 orang membutuhkan 98 inch, dengan lebar panel 2.215 mm.',
+  },
+];
+
 const features = [
-  { tab: 'Layar sentuh', title: '4K dan 20 titik sentuh', text: 'Resolusi 3840 × 2160 dengan sentuh inframerah 20 titik, jadi beberapa orang bisa menulis di layar bersamaan.', img: sentuh, alt: 'Tiga anak menggambar bersamaan di interactive flat panel KEINONE' },
-  { tab: 'Android 14', title: 'Android 14 tanpa laptop', text: 'RAM 8 GB dan penyimpanan 128 GB. Papan tulis, browser, dan file presentasi berjalan langsung di panel.', img: kolaborasi, alt: 'Dua orang menyusun rancangan di papan tulis digital KEINONE' },
-  { tab: 'Rapat daring', title: 'Kamera 48 MP dan 8 mikrofon', text: 'Rapat daring lewat Zoom, Google Meet, atau Microsoft Teams tanpa webcam tambahan.', img: konferensi, alt: 'Rapat video konferensi di ruang rapat dengan panel KEINONE' },
-  { tab: 'OPS dan port', title: 'Slot OPS dan port di depan', text: 'Butuh aplikasi Windows? Pasang modul OPS. USB Type-C, HDMI, dan USB 3.0 ada di sisi depan panel.', img: rapat, alt: 'Presentasi strategi pemasaran di ruang rapat memakai interactive flat panel' },
+  { tab: 'Layar sentuh', title: '4K dan 20 titik sentuh', text: 'Resolusi 3840 × 2160 dengan sentuh inframerah 20 titik dan respons 8 ms, jadi beberapa orang bisa menulis di layar bersamaan. Kaca anti-glare mengurangi pantulan cahaya ruangan, dengan kontras 4000:1.', img: sentuh, alt: 'Tiga anak menggambar bersamaan di interactive flat panel KEINONE' },
+  { tab: 'Android 14', title: 'Android 14 tanpa laptop', text: 'RAM 8 GB dan penyimpanan 128 GB. Papan tulis, browser, dan file presentasi berjalan langsung di panel. Wi-Fi 2,4 dan 5 GHz serta Bluetooth 5.0 sudah terpasang.', img: kolaborasi, alt: 'Dua orang menyusun rancangan di papan tulis digital KEINONE' },
+  { tab: 'Rapat daring', title: 'Kamera 48 MP dan 8 mikrofon', text: 'Rapat daring lewat Zoom, Google Meet, atau Microsoft Teams tanpa webcam tambahan. Kamera dan mikrofon sudah menyatu di panel.', img: konferensi, alt: 'Rapat video konferensi di ruang rapat dengan panel KEINONE' },
+  { tab: 'OPS dan port', title: 'Slot OPS dan port di depan', text: 'Butuh aplikasi Windows? Pasang modul OPS. USB Type-C, HDMI, dan USB 3.0 ada di sisi depan panel, jadi laptop tamu tersambung tanpa memutar panel.', img: rapat, alt: 'Presentasi strategi pemasaran di ruang rapat memakai interactive flat panel' },
+];
+
+const readSpecs = [
+  { title: 'Resolusi 4K', text: 'Layar 3840 × 2160 piksel memuat empat kali jumlah piksel Full HD (1920 × 1080), jadi tabel dan teks kecil di materi tampil lebih rinci.' },
+  { title: 'Kecerahan dan kontras', text: 'Kecerahan diukur dalam nits: 350 nits untuk ukuran 55 sampai 75 inch dan 380 nits untuk 85 sampai 98 inch. Kontras 4000:1 membandingkan bagian layar yang paling terang dan paling gelap, dan kaca anti-glare mengurangi pantulan cahaya.' },
+  { title: 'Sentuh 20 titik', text: 'Sensor inframerah membaca sampai 20 sentuhan sekaligus dengan respons 8 ms, jadi beberapa orang bisa menulis atau menggeser objek pada waktu yang sama.' },
+];
+
+const installs = [
+  { img: instalasiRapat, slot: 'Ruang rapat', alt: 'Seorang pengguna menyentuh layar interactive flat panel di ruang rapat, dua peserta menonton', caption: 'Ruang rapat: seorang pengguna mengoperasikan layar sentuh, dua peserta menonton.' },
+  { img: instalasiKelas, slot: 'Ruang kelas', alt: 'Slide pelajaran tampil di interactive flat panel pada stand beroda di ruang kelas', caption: 'Ruang kelas: slide pelajaran tampil di panel pada stand beroda.' },
+  { img: instalasiDinding, slot: 'Ruang rapat, panel di dinding', alt: 'Interactive flat panel terpasang di dinding ruang rapat', caption: 'Ruang rapat dengan panel terpasang di dinding.' },
+  { img: instalasiKerja, slot: 'Ruang kerja', alt: 'Interactive flat panel pada stand beroda di ruang kerja', caption: 'Ruang kerja: panel pada stand beroda.' },
+];
+
+const steps = [
+  { title: 'Kirim kebutuhan Anda', text: 'Tulis ukuran, jumlah unit, kota tujuan, dan kebutuhan stand atau modul OPS lewat WhatsApp.' },
+  { title: 'Terima penawaran', text: 'Penawaran berisi harga unit, PPN, ongkos kirim, dan biaya instalasi.' },
+  { title: 'Kirim dan pasang', text: 'Ongkos kirim dan pemasangan dihitung sesuai kota tujuan dan jumlah unit. Contoh pengiriman ada di bawah.' },
 ];
 
 const faqs: FaqItem[] = [
   {
-    q: 'Berapa harga interactive flat panel KEINONE?',
-    a: `<p>Harga interactive flat panel KEINONE per ${site.priceDate} mulai ${juta(minPrice)} untuk ukuran 55 inch sampai ${juta(maxPrice)} untuk 98 inch. Angka ini adalah harga unit, belum termasuk PPN, ongkos kirim, dan instalasi. Stand dijual terpisah. Rincian per ukuran ada di halaman <a class="link" href="/harga-interactive-flat-panel/">harga interactive flat panel</a>.</p>`,
+    q: 'Apa itu interactive flat panel, dan apa bedanya dengan papan interaktif digital?',
+    a: '<p>Keduanya perangkat yang sama. Interactive flat panel (IFP) adalah nama umum untuk layar sentuh besar yang menggabungkan komputer, proyektor, papan tulis, dan sensor sentuh. Papan interaktif digital dan panel interaktif digital adalah sebutan yang dipakai Kemendikdasmen. Uraian lengkapnya ada di artikel <a class="link" href="/interactive-flat-panel-adalah/">interactive flat panel adalah</a>.</p>',
   },
   {
     q: 'Apa bedanya interactive flat panel dengan proyektor?',
@@ -38,16 +82,48 @@ const faqs: FaqItem[] = [
     a: '<p>Kelas berisi 20 sampai 40 siswa dengan luas 30 sampai 40 m² paling pas memakai 85 atau 86 inch. Kelas kecil atau ruang rapat untuk 10 sampai 20 orang cukup dengan 65 atau 75 inch. Aula dan ruang kuliah untuk 30 sampai 60 orang membutuhkan 98 inch. Kapasitas ini adalah perkiraan dari KEINONE.</p>',
   },
   {
-    q: 'Apakah harga sudah termasuk pengiriman dan pemasangan?',
-    a: '<p>Belum. Harga unit belum termasuk ongkos kirim, jasa instalasi, dan PPN. Ongkos kirim dan pemasangan dihitung sesuai kota tujuan dan jumlah unit. Kirim kota tujuan Anda lewat WhatsApp untuk mendapatkan rinciannya.</p>',
-  },
-  {
     q: 'Apakah bisa terhubung dengan laptop dan HP?',
     a: '<p>Bisa. Laptop tersambung lewat kabel HDMI atau USB Type-C di sisi depan panel. Untuk berbagi layar tanpa kabel, ponsel dan laptop terhubung lewat Wi-Fi 2,4 atau 5 GHz. Bila perlu menjalankan aplikasi Windows langsung di layar, tambahkan modul OPS; tanpa OPS, panel memakai Android 14 bawaan.</p>',
   },
   {
     q: 'Apakah interactive flat panel KEINONE bisa untuk video konferensi?',
-    a: '<p>Bisa. Setiap ukuran sudah dilengkapi kamera AI 48 MP dan 8 mikrofon, jadi rapat daring berjalan tanpa webcam atau mikrofon tambahan. Aplikasi seperti Zoom, Google Meet, dan Microsoft Teams dijalankan dari Android bawaan atau dari modul OPS Windows.</p>',
+    a: '<p>Bisa. Setiap ukuran sudah dilengkapi kamera 48 MP dan 8 mikrofon, jadi rapat daring berjalan tanpa webcam atau mikrofon tambahan. Aplikasi seperti Zoom, Google Meet, dan Microsoft Teams dijalankan dari Android bawaan atau dari modul OPS Windows.</p>',
+  },
+  {
+    q: 'Berapa titik sentuh yang didukung layar KEINONE?',
+    a: '<p>Layar KEINONE mendukung sentuh inframerah 20 titik dengan respons 8 ms, jadi beberapa orang bisa menulis atau menggeser objek pada waktu yang sama. Panel 98 inch selebar 2.215 mm, sehingga lebih banyak orang bisa berdiri di depan layar dibanding panel 55 inch yang selebar 1.258 mm.</p>',
+  },
+  {
+    q: 'Apakah perlu modul OPS atau Windows?',
+    a: '<p>Tidak wajib. Panel memakai Android 14 dengan RAM 8 GB dan penyimpanan 128 GB, cukup untuk browser, papan tulis digital, dan file presentasi. Modul OPS Windows hanya perlu bila Anda harus menjalankan aplikasi Windows langsung di layar. Modul ini dijual terpisah.</p>',
+  },
+  {
+    q: 'Bisakah presentasi tanpa laptop?',
+    a: '<p>Bisa. Android 14 di panel menjalankan browser, papan tulis, dan file presentasi langsung. File bisa disimpan di penyimpanan 128 GB atau dibuka lewat browser dengan koneksi Wi-Fi.</p>',
+  },
+  {
+    q: 'Port apa saja yang ada di panel?',
+    a: '<p>Sisi depan: USB Type-C, HDMI in, USB touch, dan 2 × USB 3.0. Sisi belakang: HDMI in, HDMI out, RJ45, RS232, USB 2.0, dan coaxial. Slot OPS tersedia untuk modul Windows yang dijual terpisah.</p>',
+  },
+  {
+    q: 'Berapa lebar panel setiap ukuran?',
+    a: `<p>Lebar keseluruhan panel menurut datasheet KEINONE: ${sizes.filter((s) => s.inch !== 85).map((s) => `${s.inch === 86 ? '85 dan 86' : s.inch} inch ${s.widthMm.toLocaleString('id-ID')} mm`).join(', ')}. Lembar datasheet 85 inch memuat dimensi yang sama dengan 86 inch. Ukur dinding atau ruang pemasangan sebelum memilih ukuran.</p>`,
+  },
+  {
+    q: 'Apakah stand dan bracket dinding tersedia?',
+    a: '<p>Stand beroda dijual terpisah. Untuk pemasangan di dinding, tanyakan bracket lewat WhatsApp. Pengiriman contoh kami ke Tulungagung berisi IFP dan bracket seberat 138,38 kg.</p>',
+  },
+  {
+    q: 'Berapa lama garansi interactive flat panel KEINONE?',
+    a: `<p>${site.warranty}. Untuk rincian cakupan garansi, tanyakan lewat <a class="link whitespace-nowrap" href="${wa('FAQ-GARANSI', 'Halo CV. Galaksi Mitra Pratama, saya ingin menanyakan rincian garansi interactive flat panel KEINONE.')}" rel="noopener">WhatsApp</a>.</p>`,
+  },
+  {
+    q: 'Apakah melayani di luar Jabodetabek?',
+    a: '<p>Fokus layanan kami Jabodetabek, tetapi kami melayani Indonesia. Ongkos kirim dan pemasangan dihitung sesuai kota tujuan dan jumlah unit. Sebagai contoh, satu unit dikirim lewat JNE dari Jakarta Utara dan diterima di Tulungagung pada 29 Oktober 2026, tiga hari setelah dikirim.</p>',
+  },
+  {
+    q: 'Bagaimana cara memesan?',
+    a: `<p>Kirim ukuran, jumlah unit, kota tujuan, dan kebutuhan stand atau modul OPS lewat WhatsApp ke <a class="link whitespace-nowrap" href="${wa('FAQ-PESAN')}" rel="noopener">${site.phoneDisplay}</a>. Penawaran berisi harga unit, PPN, ongkos kirim, dan biaya instalasi. Daftar harga per ukuran ada di halaman <a class="link" href="/harga-interactive-flat-panel/">harga interactive flat panel</a>.</p>`,
   },
 ];
 
@@ -65,8 +141,8 @@ const schema = [
       '@type': 'AggregateOffer',
       priceCurrency: 'IDR',
       lowPrice: minPrice,
-      highPrice: maxPrice,
       offerCount: sizes.length,
+      warranty: { '@type': 'WarrantyPromise', durationOfWarranty: { '@type': 'QuantitativeValue', value: site.warrantyYears, unitCode: 'ANN' } },
       seller: { '@id': `${site.url}/#organization` },
     },
   },
@@ -80,62 +156,40 @@ const schema = [
 
 <Base title={title} description={description} schema={schema}>
   <section class="desk">
-    <div class="wrap grid min-h-[calc(100dvh-80px)] place-items-center py-16 max-md:min-h-0 max-md:py-14">
-      <div class="flex w-full max-w-4xl flex-col items-center text-center">
-        <h1 class="mx-auto">Interactive Flat Panel KEINONE</h1>
-        <p class="lead mx-auto mt-5">Layar sentuh 4K untuk ruang kelas, kantor, dan ruang rapat.</p>
-        <p class="stock tag mt-10 max-w-full">
+    <div class="wrap grid min-h-[calc(100dvh-80px)] items-center gap-10 py-16 max-md:min-h-0 max-md:py-14 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-7">
+        <h1>Interactive Flat Panel KEINONE</h1>
+        <p class="lead mt-5">Layar sentuh 4K 55 sampai 98 inch untuk ruang kelas, kantor, dan ruang rapat. Papan interaktif digital dengan Android 14, kamera, dan mikrofon dalam satu unit.</p>
+        <p class="stock tag mt-10 w-fit max-w-full text-center">
           <span class="tag-word block">Mulai</span>
-          <span class="price-figure mt-2">{juta(minPrice)}</span>
-          <small class="mt-4 block text-sm muted">Harga unit 55 inch, {site.priceDate}</small>
+          <span class="price-figure text-display-s mt-2">{juta(minPrice)}</span>
+          <small class="mt-4 block text-sm muted">Harga unit 55 inch, {site.priceDate}. <a class="link" href="/harga-interactive-flat-panel/">Lihat daftar harga</a></small>
         </p>
-        <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <div class="mt-10 flex flex-wrap gap-3">
           <a class="btn btn--primary" href={wa('HERO')} rel="noopener">Minta penawaran</a>
-          <a class="btn" href="#harga">Harga per ukuran</a>
+          <a class="btn" href="#ukuran">Pilih ukuran</a>
         </div>
+        <ul class="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+          <li class="stock px-4 py-2">{site.warranty}</li>
+          <li class="stock px-4 py-2">Melayani Jabodetabek</li>
+          <li class="stock px-4 py-2">Konsultasi lewat WhatsApp</li>
+        </ul>
       </div>
-    </div>
-  </section>
-
-  <section id="harga" class="py-(--section-gap)">
-    <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-        <h2 class="lg:col-span-7">Harga interactive flat panel per ukuran</h2>
-        <p class="muted lg:col-span-4 lg:col-start-9">Lebar panel digambar sesuai skala. Harga unit {site.priceDate}, belum PPN, ongkir, dan instalasi.</p>
-      </div>
-      <div class="mt-16 grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-        <figure class="lg:col-span-4">
-          <Image src={stand} alt="Interactive flat panel KEINONE di atas stand beroda" widths={[420, 653]} sizes="(min-width: 64rem) 28vw, 80vw" class="cutout mx-auto h-auto max-h-[600px] w-auto" />
-        </figure>
-        <div class="lg:col-span-8">
-          <ol class="stock sheet">
-            {sizes.map((s) => (
-              <li class="sheet-row">
-                <span class="price text-title">{s.inch} inch</span>
-                <span class="bar-cell">
-                  <span class="num block text-sm muted">{s.widthMm.toLocaleString('id-ID')} mm</span>
-                  <span class="bar mt-2 block" style={`width: ${((s.widthMm / widest) * 100).toFixed(1)}%`} role="img" aria-label={`Lebar panel ${s.inch} inch: ${s.widthMm} mm`}></span>
-                </span>
-                <span class="people text-sm muted">{s.people} orang</span>
-                <span class="num text-right text-title">{juta(s.price)}</span>
-              </li>
-            ))}
-          </ol>
-          <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
-            <p class="muted">Stand dijual terpisah. Faktor harga dan biaya tambahan ada di halaman harga.</p>
-            <a class="btn" href="/harga-interactive-flat-panel/">Rincian harga dan biaya</a>
-          </div>
-        </div>
-      </div>
+      <figure class="lg:col-span-5">
+        <Image src={stand} alt="Interactive flat panel KEINONE di atas stand beroda" widths={[420, 653]} sizes="(min-width: 64rem) 34vw, 80vw" loading="eager" fetchpriority="high" class="cutout mx-auto h-auto max-h-[560px] w-auto" />
+      </figure>
     </div>
   </section>
 
   <section class="bg-paper-2 py-(--section-gap-l)">
     <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-6 lg:col-start-7 lg:row-start-1">
-        <h2>Apa itu interactive flat panel?</h2>
+        <h2>Interactive flat panel atau papan interaktif digital</h2>
         <p class="mt-6">
-          Interactive flat panel (IFP) adalah layar sentuh interaktif berukuran besar, umumnya 55 sampai 98 inch, yang menggabungkan papan tulis digital, layar presentasi, komputer Android, dan perangkat video konferensi dalam satu unit. Orang juga menyebutnya interactive display atau papan interaktif digital.
+          Interactive flat panel (IFP) atau papan interaktif digital menggabungkan komputer, proyektor, papan tulis, dan sensor sentuh dalam satu layar besar. Rumusan ini dipakai bab landasan teori di <a class="link" href={sources.uin} rel="noopener">repositori UIN FAS Bengkulu</a>. <a class="link" href={sources.program} rel="noopener">Kemendikdasmen</a> menyebut perangkat yang sama Panel Interaktif Digital dan membagikannya ke sekolah. Di pasaran, Anda juga menemukan istilah interactive display, interactive panel, dan smart board untuk perangkat serupa.
+        </p>
+        <p class="mt-4">
+          Pengguna menyentuh layar untuk menulis, memperbesar gambar, atau menjawab soal interaktif langsung di layar. Cara kerja, komponen, dan perbedaannya dengan proyektor dibahas di <a class="link" href="/interactive-flat-panel-adalah/">penjelasan lengkap interactive flat panel</a>.
         </p>
         <p class="mt-10 border-t border-rule pt-6">
           <span class="price block text-[length:var(--text-display-s)] leading-none">96,9%</span>
@@ -150,7 +204,54 @@ const schema = [
     </div>
   </section>
 
-  <section class="py-(--section-gap)">
+  <section id="penggunaan" class="py-(--section-gap)">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 class="lg:col-span-7">Dipakai di sekolah, kantor, dan aula</h2>
+        <p class="muted lg:col-span-4 lg:col-start-9">Ukuran mengikuti ruangannya. Kapasitas adalah perkiraan dari KEINONE.</p>
+      </div>
+      <ol class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+        {uses.map((u, i) => (
+          <li class="stock card-tab">
+            <span class="tab">{i + 1}</span>
+            <h3>{u.title}</h3>
+            <p class="mt-3 muted" set:html={u.text} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="ukuran" class="pb-(--section-gap)">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 class="lg:col-span-7">Pilih ukuran interactive flat panel sesuai ruangan</h2>
+        <p class="muted lg:col-span-4 lg:col-start-9">Lebar panel digambar sesuai skala. Kapasitas dan luas ruang adalah perkiraan dari KEINONE.</p>
+      </div>
+      <ol class="stock sheet mt-16">
+        {sizes.map((s) => (
+          <li class="sheet-row">
+            <span class="price text-title">{s.inch} inch</span>
+            <span class="bar-cell">
+              <span class="block text-sm">{s.use}</span>
+              <span class="num mt-1 block text-sm muted">{s.widthMm.toLocaleString('id-ID')} mm</span>
+              <span class="bar mt-2 block" style={`width: ${((s.widthMm / widest) * 100).toFixed(1)}%`} role="img" aria-label={`Lebar panel ${s.inch} inch: ${s.widthMm} mm`}></span>
+            </span>
+            <span class="people text-sm muted">{s.people} orang</span>
+            <span class="num text-right text-sm">{s.areaM2} m²</span>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-8 grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+        <p class="lg:col-span-7">Mulai dari jumlah orang di ruangan, lalu cek luas ruangannya. Kirim kedua angka itu lewat WhatsApp bila Anda ingin dicocokkan dengan ukuran yang tersedia. Stand dijual terpisah; untuk pemasangan di dinding, tanyakan bracket lewat WhatsApp.</p>
+        <div class="flex flex-wrap gap-3 lg:col-span-4 lg:col-start-9 lg:justify-end">
+          <a class="btn" href="/harga-interactive-flat-panel/">Daftar harga per ukuran</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-(--section-gap) pt-0">
     <div class="wrap">
       <h2 class="max-w-[24ch]">Yang ada di setiap panel KEINONE</h2>
       <div class="groove mt-12" role="tablist" aria-label="Fitur panel KEINONE">
@@ -174,6 +275,42 @@ const schema = [
     </div>
   </section>
 
+  <section class="bg-paper-2 py-(--section-gap)">
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <h2 class="lg:col-span-5">Supaya panel benar-benar dipakai</h2>
+      <div class="flex flex-col gap-5 lg:col-span-6 lg:col-start-7">
+        <p>
+          Kajian tentang interactive flat panel di pembelajaran anak usia dini, di <a class="link" href={sources.uin} rel="noopener">repositori UIN FAS Bengkulu</a>, mencatat satu kegagalan yang umum: guru memegang seluruh kendali panel, dan murid tidak diberi kesempatan menyentuh atau mencoba. Perangkat itu lalu hanya berfungsi sebagai papan tulis pasif atau layar proyektor biasa.
+        </p>
+        <p>
+          Layar KEINONE mendukung 20 titik sentuh, jadi beberapa orang bisa menulis atau menggeser objek bersamaan. Rancang kegiatan yang meminta peserta maju ke layar: menjawab kuis, mengurutkan objek, atau menyusun rancangan bersama.
+        </p>
+        <p>
+          Tinjauan literatur di <a class="link" href={sources.ika} rel="noopener">Jurnal IKA (Desember 2025)</a> menyimpulkan bahwa layar interaktif dinilai menarik dan positif oleh siswa SD dan MI, serta efektif meningkatkan motivasi, visualisasi konsep, dan pemahaman.
+        </p>
+        <p class="text-sm muted">
+          Spesifikasi dan kapasitas ruang berasal dari datasheet dan kartu SKU KEINONE. Daftar sumber lengkap ada di artikel <a class="link" href="/interactive-flat-panel-adalah/">interactive flat panel adalah</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-(--section-gap)">
+    <div class="wrap">
+      <h2 class="max-w-[24ch]">Android bawaan atau Windows lewat modul OPS</h2>
+      <div class="mt-14 grid gap-12 md:grid-cols-2 md:gap-8">
+        <div class="stock p-8">
+          <h3>Android 14 bawaan</h3>
+          <p class="mt-4">Setiap panel membawa Android 14, prosesor octa-core 1,2 GHz, RAM 8 GB, dan penyimpanan 128 GB. Browser, papan tulis, dan file presentasi berjalan langsung di panel. Wi-Fi 2,4 dan 5 GHz serta Bluetooth 5.0 tersedia untuk berbagi layar dari ponsel dan laptop tanpa kabel.</p>
+        </div>
+        <div class="stock p-8">
+          <h3>Windows lewat modul OPS</h3>
+          <p class="mt-4">Aplikasi Windows membutuhkan modul OPS (Open Pluggable Specification), yaitu komputer Windows berbentuk modul yang dipasang di slot OPS panel. Modul ini dijual terpisah dan tidak wajib. Sebutkan aplikasi yang Anda pakai lewat WhatsApp, supaya kami bisa menyarankan pilihan yang cocok.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="spesifikasi" class="board py-(--section-gap)">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -188,10 +325,54 @@ const schema = [
           </div>
         ))}
       </dl>
+      <div class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+        {readSpecs.map((r) => (
+          <div>
+            <h3>{r.title}</h3>
+            <p class="mt-3 muted">{r.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="py-(--section-gap-s)">
+  <section class="py-(--section-gap)">
+    <div class="wrap">
+      <h2 class="max-w-[24ch]">Cara memesan lewat WhatsApp</h2>
+      <ol class="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+        {steps.map((s, i) => (
+          <li class="stock card-tab">
+            <span class="tab">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p class="mt-3 muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-12 max-w-[65ch]">Supaya penawaran tepat sasaran, siapkan jumlah orang dan luas ruangan, aplikasi yang akan dipakai (Android bawaan atau Windows lewat OPS), pilihan stand beroda atau bracket dinding, kota tujuan, dan jumlah unit.</p>
+      <a class="btn btn--primary mt-8" href={wa('PESAN')} rel="noopener">Minta penawaran</a>
+    </div>
+  </section>
+
+  <section id="pemasangan" class="pb-(--section-gap)">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 class="lg:col-span-7">Terpasang di ruang kelas dan ruang rapat</h2>
+        <p class="muted lg:col-span-4 lg:col-start-9">Foto pemasangan interactive flat panel di ruang rapat, ruang kelas, dan ruang kerja.</p>
+      </div>
+      <div class="mt-14 grid gap-8 md:grid-cols-2">
+        {installs.map((p) => (
+          <figure>
+            <div data-slot="pemasangan" data-alt={p.slot} class="aspect-[4/3] rounded-card">
+              <Image src={p.img} alt={p.alt} widths={[640, 960, 1280]} sizes="(min-width: 90rem) 640px, (min-width: 48rem) 45vw, 95vw" />
+            </div>
+            <figcaption class="mt-3 text-sm muted">{p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-(--section-gap-s)">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 class="lg:col-span-7">Dikirim dari Jakarta ke Tulungagung</h2>
@@ -216,6 +397,27 @@ const schema = [
           </div>
           <figcaption class="mt-3 text-sm muted">Pelacakan JNE. Nomor resi dan data penerima tidak ditampilkan.</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="garansi" class="border-t border-rule-2 py-(--section-gap-s)">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-5">
+        <h2>Garansi 2 tahun dan wilayah layanan</h2>
+        <p class="stock tag mt-10 w-fit max-w-full text-center">
+          <span class="price-figure text-display-s">2 tahun</span>
+          <small class="mt-4 block text-sm muted">Garansi interactive flat panel KEINONE</small>
+        </p>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <p>{site.company} melayani Indonesia dengan fokus Jabodetabek. Ongkos kirim ke kota lain dihitung sesuai kota tujuan dan jumlah unit. Untuk rincian cakupan garansi, tanyakan lewat WhatsApp.</p>
+        <ul class="mt-6 flex flex-wrap gap-3 font-medium" aria-label="Wilayah layanan">
+          {site.serviceAreas.map((city) => (
+            <li class="stock px-4 py-2">{city}</li>
+          ))}
+        </ul>
+        <a class="btn mt-8" href={wa('GARANSI', 'Halo CV. Galaksi Mitra Pratama, saya ingin menanyakan garansi dan wilayah layanan interactive flat panel KEINONE.')} rel="noopener">Tanya garansi</a>
       </div>
     </div>
   </section>

@@ -1,6 +1,7 @@
 // Single source for contact details, prices and specs shown on the site.
 // Prices: Assets/2. Harga SRP KEINONE November 2026.jpg. Specs: Assets/3. Spesifikasi (datasheet LG6780, November 2026).
 // Room capacity and area: Assets/4. Foto/Foto Produk 55-98 (KEINONE SKU cards, estimates).
+// Warranty and service area: owner, task GC-H1LGUPYTMFXX (2 years, no scope yet; Indonesia only, focus Jabodetabek).
 
 export const site = {
   name: 'Interactive Flat Panel Pratama',
@@ -10,6 +11,10 @@ export const site = {
   phoneDisplay: '+62 812-5268-5895',
   phoneE164: '+6281252685895',
   priceDate: 'November 2026',
+  warranty: 'Garansi 2 tahun',
+  warrantyYears: 2,
+  /** Jabodetabek, shown on the home page and in Organization `areaServed`. */
+  serviceAreas: ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Bekasi'],
 };
 
 /** WhatsApp link with a prefilled message; `code` tells the owner which button was used. */
@@ -51,7 +56,7 @@ export const specs: [string, string][] = [
   ['Kontras', '4000:1'],
   ['Sistem', 'Android 14, prosesor octa-core 1,2 GHz'],
   ['Memori', 'RAM 8 GB, penyimpanan 128 GB'],
-  ['Rapat daring', 'Kamera AI 48 MP, 8 mikrofon'],
+  ['Rapat daring', 'Kamera 48 MP, 8 mikrofon'],
   ['Nirkabel', 'Wi-Fi 2,4 dan 5 GHz, Bluetooth 5.0'],
   ['Port depan', 'USB Type-C, HDMI in, USB touch, 2 × USB 3.0'],
   ['Port belakang', 'HDMI in, HDMI out, RJ45, RS232, USB 2.0, coaxial'],

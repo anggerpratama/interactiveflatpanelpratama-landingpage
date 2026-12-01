@@ -16,7 +16,6 @@ const factors = [
   { title: 'Ukuran panel', text: `Selisih 55 inch ke 98 inch sekitar ${juta(s98.price - s55.price)}.` },
   { title: 'Modul OPS Windows', text: 'Komputer Windows di slot panel. Opsional, harga saat penawaran.' },
   { title: 'Stand atau bracket', text: `Stand beroda ${juta(s55.stand)}, 98 inch ${juta(s98.stand)}.` },
-  { title: 'Sertifikat TKDN', text: 'Sering disyaratkan pengadaan instansi. Tanyakan tipe bersertifikat.' },
 ];
 
 const extras = [
@@ -28,7 +27,7 @@ const extras = [
 const questions = [
   { title: 'Windows atau Android?', text: 'Aplikasi Windows butuh modul OPS. Selain itu, Android bawaan cukup.' },
   { title: 'Berapa orang di ruangan?', text: 'Kapasitas ruang menentukan ukuran panel.' },
-  { title: 'Perlu TKDN?', text: 'Sebutkan bila pengadaan mensyaratkan sertifikat TKDN.' },
+  { title: 'Kota dan jumlah unit?', text: 'Ongkos kirim dan instalasi dihitung sesuai kota tujuan dan jumlah unit.' },
 ];
 
 const faqs: FaqItem[] = [
@@ -74,6 +73,7 @@ const schema = [
       price: s.price,
       priceCurrency: 'IDR',
       url: pageUrl,
+      warranty: { '@type': 'WarrantyPromise', durationOfWarranty: { '@type': 'QuantitativeValue', value: site.warrantyYears, unitCode: 'ANN' } },
       seller: { '@id': `${site.url}/#organization` },
     })),
   },
@@ -123,7 +123,7 @@ const schema = [
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 class="lg:col-span-7">Daftar harga per ukuran</h2>
-        <p class="muted lg:col-span-4 lg:col-start-9">Belum termasuk PPN, ongkos kirim, dan instalasi. Harga dapat berubah.</p>
+        <p class="muted lg:col-span-4 lg:col-start-9">Belum termasuk PPN, ongkos kirim, dan instalasi. Harga dapat berubah. {site.warranty}.</p>
       </div>
       <div class="stock sheet mt-12">
         <table class="register">
@@ -158,6 +158,7 @@ const schema = [
             </div>
           ))}
         </dl>
+        <p class="mt-8 muted">Belum yakin memilih Android atau modul OPS? Pelajari <a class="link" href="/interactive-flat-panel-adalah/">cara kerja dan komponen interactive flat panel</a>.</p>
       </div>
       <figure class="lg:col-span-5 lg:col-start-8">
         <div class="aspect-[3/4] rounded-card" data-slot="ukuran" data-alt="Deretan panel berbagai ukuran">

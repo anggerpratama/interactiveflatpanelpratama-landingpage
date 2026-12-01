@@ -29,6 +29,7 @@ const organization = {
   logo: logoUrl,
   telephone: site.phoneE164,
   contactPoint: { '@type': 'ContactPoint', telephone: site.phoneE164, contactType: 'sales', availableLanguage: 'Indonesian' },
+  areaServed: [{ '@type': 'Country', name: 'Indonesia' }, ...site.serviceAreas.map((name) => ({ '@type': 'City', name }))],
 };
 const year = new Date().getFullYear();
 ---
@@ -50,7 +51,7 @@ const year = new Date().getFullYear();
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#F7EBDA" />
+    <meta name="theme-color" content="#FFF5EB" />
     <link rel="preload" href="/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,11 +64,12 @@ const year = new Date().getFullYear();
     <header class="masthead">
       <nav class="wrap" aria-label="Utama">
         <div class="flex items-center gap-8 max-md:hidden">
+          <a href="/interactive-flat-panel-adalah/" class="navlink">Apa itu IFP</a>
           <a href="/harga-interactive-flat-panel/" class="navlink">Harga</a>
           <a href="/#spesifikasi" class="navlink">Spesifikasi</a>
         </div>
         <a href="/" class="plate justify-self-center max-md:justify-self-start" aria-label="Interactive Flat Panel Pratama, beranda">
-          <Image src={wordmark} alt="Interactive Flat Panel Pratama" width={176} height={44} densities={[1.5, 2]} loading="eager" class="h-9 w-auto md:h-11" />
+          <Image src={wordmark} alt="Interactive Flat Panel Pratama" width={184} height={44} densities={[1.5, 2]} loading="eager" class="h-9 w-auto md:h-11" />
         </a>
         <div class="flex items-center justify-end gap-8">
           <a href="/#faq" class="navlink max-md:hidden">FAQ</a>
@@ -90,9 +92,11 @@ const year = new Date().getFullYear();
         <div class="flex flex-col gap-4 md:col-span-5 md:col-start-5">
           <p class="lead">Dikelola oleh <a class="link" href={site.companyUrl} rel="noopener">{site.company}</a>, penjual interactive flat panel KEINONE.</p>
           <p>WhatsApp <a class="link num whitespace-nowrap" href={wa('FOOTER')} rel="noopener">{site.phoneDisplay}</a>. Harga per {site.priceDate}, dapat berubah.</p>
+          <p>{site.warranty}. Melayani Indonesia, fokus Jabodetabek.</p>
         </div>
         <ul class="flex flex-col gap-3 md:col-span-3 md:col-start-10">
           <li><a class="link whitespace-nowrap" href="/">Interactive flat panel KEINONE</a></li>
+          <li><a class="link whitespace-nowrap" href="/interactive-flat-panel-adalah/">Interactive flat panel adalah</a></li>
           <li><a class="link whitespace-nowrap" href="/harga-interactive-flat-panel/">Harga interactive flat panel</a></li>
           <li><a class="link whitespace-nowrap" href={site.companyUrl} rel="noopener">{site.company}</a></li>
         </ul>

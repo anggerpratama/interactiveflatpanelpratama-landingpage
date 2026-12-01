@@ -1,0 +1,361 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { site, wa, specs, sizes, type Faq as FaqItem } from '../data/site';
+import kelas from '../assets/ifp-ruang-kelas.jpg';
+import rapat from '../assets/ifp-ruang-rapat.jpg';
+import ukuran from '../assets/keinone-ukuran-55-110.jpg';
+
+const title = 'Interactive Flat Panel Adalah: Pengertian dan Cara Kerja';
+const description =
+  'Interactive flat panel adalah layar sentuh besar yang menggabungkan komputer, proyektor, dan papan tulis. Pelajari pengertian, cara kerja, dan cara memilihnya.';
+const updated = '2026-12-01';
+
+const src = {
+  uin: 'http://repository.uinfasbengkulu.ac.id/7259/1/BAB%20II.pdf',
+  program: 'https://puslapdik.kemendikdasmen.go.id/belajar-melalui-panel-interaktif-digital-lebih-cepat-interaktif-dan-menyenangkan/',
+  smartboard: 'https://puslapdik.kemendikdasmen.go.id/kemendikdasmen-mulai-distribusikan-smartboard/',
+  berita: 'https://www.kemendikdasmen.go.id/berita/15541-pemanfaatan-interactive-flat-panel-pacu-pembelajaran-interak',
+  ika: 'https://unars.ac.id/ojs/index.php/pgsdunars/article/download/7524/5831/',
+  touch: 'https://wirabuana.ac.id/artikel/touch-screen-monitor-teknologi-dan-manfaatnya/',
+  visi: 'https://doi.org/10.21009/JIV.1901.3',
+};
+
+const toc = [
+  ['pengertian', 'Pengertian'],
+  ['komponen', 'Komponen'],
+  ['cara-kerja', 'Cara kerja'],
+  ['fungsi', 'Fungsi'],
+  ['proyektor', 'Beda dengan proyektor'],
+  ['kelebihan', 'Kelebihan dan catatan'],
+  ['istilah', 'Istilah spesifikasi'],
+  ['cara-memilih', 'Cara memilih'],
+  ['keinone', 'Panel KEINONE'],
+  ['sumber', 'Sumber'],
+  ['faq', 'Pertanyaan umum'],
+];
+
+const sources = [
+  ['Bab II landasan teori tentang TV Interactive Flat Panel', 'Repositori UIN FAS Bengkulu', src.uin, 'repository.uinfasbengkulu.ac.id'],
+  ['Belajar Melalui Panel Interaktif Digital Lebih Cepat, Interaktif, dan Menyenangkan', 'Puslapdik Kemendikdasmen, 18 November 2025', src.program, 'puslapdik.kemendikdasmen.go.id'],
+  ['Kemendikdasmen Mulai Distribusikan Smartboard', 'Puslapdik Kemendikdasmen, 15 September 2025', src.smartboard, 'puslapdik.kemendikdasmen.go.id'],
+  ['Pemanfaatan Interactive Flat Panel Pacu Pembelajaran Interaktif dan Efektif', 'Kemendikdasmen, 25 Mei 2026', src.berita, 'kemendikdasmen.go.id'],
+  ['Jurnal IKA', 'Ikatan Alumni PGSD UNARS, Desember 2025', src.ika, 'unars.ac.id'],
+  ['Touch Screen Monitor: Teknologi dan Manfaatnya', 'Universitas Wira Buana, 16 Januari 2025', src.touch, 'wirabuana.ac.id'],
+  ['Jurnal Ilmiah VISI', '2024', src.visi, 'doi.org'],
+];
+
+const spec = (key: string) => specs.find(([k]) => k === key)![1];
+const components = [
+  ['Layar', 'Menampilkan materi, dari presentasi sampai papan tulis', spec('Layar')],
+  ['Sensor sentuh', 'Membaca posisi sentuhan di layar', spec('Sentuh')],
+  ['Komputer', 'Menjalankan aplikasi langsung di panel', `${spec('Sistem')}, ${spec('Memori')}`],
+  ['Slot OPS', 'Menambah komputer Windows berbentuk modul', spec('Slot OPS')],
+  ['Kamera dan mikrofon', 'Rapat daring tanpa perangkat tambahan', spec('Rapat daring')],
+  ['Konektivitas', 'Menyambungkan laptop, ponsel, dan perangkat lain', `${spec('Nirkabel')}; port depan ${spec('Port depan')}`],
+];
+
+const glossary = [
+  ['OPS (Open Pluggable Specification)', 'Komputer Windows berbentuk modul yang dipasang di slot OPS panel. Modul ini membuat panel bisa menjalankan aplikasi Windows.'],
+  ['Multitouch', 'Kemampuan layar membaca lebih dari satu sentuhan sekaligus, sehingga beberapa orang bisa memakai layar bersamaan.'],
+  ['4K UHD', 'Resolusi 3840 × 2160 piksel, empat kali jumlah piksel Full HD (1920 × 1080).'],
+  ['Nits', 'Satuan kecerahan layar. Angka yang lebih besar berarti layar lebih terang.'],
+  ['Kontras 4000:1', 'Perbandingan antara bagian layar yang paling terang dan paling gelap.'],
+  ['Anti-glare', 'Kaca layar yang mengurangi pantulan cahaya dari sekitar.'],
+  ['Berbagi layar nirkabel', 'Menampilkan layar ponsel atau laptop di panel tanpa kabel.'],
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Apa itu interactive flat panel?',
+    a: '<p>Interactive flat panel (IFP) adalah layar sentuh berukuran besar yang menggabungkan fungsi komputer, proyektor, papan tulis, dan sensor sentuh dalam satu perangkat. Pengguna menulis, menggambar, dan menjalankan aplikasi langsung di layar dengan sentuhan.</p>',
+  },
+  {
+    q: 'Apa bedanya interactive flat panel, smartboard, dan papan interaktif digital?',
+    a: '<p>Ketiganya sebutan untuk perangkat sejenis. Puslapdik Kemendikdasmen menulis IFP sebagai Panel Interaktif Digital dan Papan Interaktif Pintar (smartboard), sedangkan siaran pers Kemendikdasmen menyebutnya Papan Interaktif Digital.</p>',
+  },
+  {
+    q: 'Apa fungsi interactive flat panel?',
+    a: '<p>Fungsi utamanya menggantikan papan tulis, proyektor, dan komputer presentasi dengan satu layar sentuh. Panel juga dipakai untuk berbagi layar dari ponsel dan laptop tanpa kabel, menjalankan aplikasi dan kuis interaktif, serta rapat daring bila dilengkapi kamera dan mikrofon.</p>',
+  },
+  {
+    q: 'Teknologi sentuh apa yang dipakai interactive flat panel?',
+    a: '<p>Dua teknologi yang umum adalah inframerah dan kapasitif. Layar inframerah membaca sentuhan lewat susunan sensor inframerah di sekitar layar, sedangkan layar kapasitif membaca perubahan medan listrik pada kaca berlapis material konduktif. Panel KEINONE LG6780 memakai sentuh inframerah 20 titik.</p>',
+  },
+  {
+    q: 'Apakah interactive flat panel perlu laptop?',
+    a: '<p>Tidak selalu. Panel KEINONE sudah berisi komputer Android 14 dengan RAM 8 GB dan penyimpanan 128 GB, jadi browser, papan tulis, dan file presentasi berjalan langsung di panel. Laptop tetap bisa disambungkan lewat HDMI, USB Type-C, atau Wi-Fi. Aplikasi Windows membutuhkan modul OPS yang dijual terpisah.</p>',
+  },
+  {
+    q: 'Apakah interactive flat panel cocok untuk PAUD?',
+    a: '<p>Bisa, dengan syarat anak ikut menyentuh dan mencoba. Kajian di repositori UIN FAS Bengkulu menyebut efektivitasnya pada jenjang anak usia dini sangat bergantung pada cara perangkat dioperasikan, dan stimulus visual serta auditori yang dinamis pada IFP mampu meningkatkan retensi memori dan fokus anak menurut teori pembelajaran multimedia.</p>',
+  },
+  {
+    q: 'Ukuran interactive flat panel apa saja yang tersedia?',
+    a: `<p>KEINONE tersedia dalam enam ukuran: ${sizes.map((s) => s.inch).join(', ')} inch. Pilih ukuran dari jumlah orang dan luas ruangan; tabel kapasitasnya ada di bagian <a class="link" href="#cara-memilih">cara memilih</a>. Daftar harga per ukuran ada di halaman <a class="link" href="/harga-interactive-flat-panel/">harga interactive flat panel</a>.</p>`,
+  },
+];
+
+const strip = (html: string) => html.replace(/<[^>]+>/g, '');
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const articleImage = new URL((await getImage({ src: kelas, format: 'jpg' })).src, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    image: articleImage,
+    datePublished: updated,
+    dateModified: updated,
+    inLanguage: 'id-ID',
+    mainEntityOfPage: pageUrl,
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Interactive flat panel adalah', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <section class="desk pt-24 pb-16">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="text-sm muted">
+        <ol class="flex gap-2">
+          <li><a class="link" href="/">Beranda</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Interactive flat panel adalah</li>
+        </ol>
+      </nav>
+      <h1 class="mt-8">Interactive Flat Panel Adalah: Pengertian dan Cara Kerja</h1>
+      <p class="lead mt-6">
+        Interactive flat panel (IFP) adalah layar sentuh berukuran besar yang menggabungkan komputer, proyektor, papan tulis, dan sensor sentuh dalam satu perangkat. Di sekolah Indonesia, perangkat ini lebih dikenal sebagai papan interaktif digital atau panel interaktif digital. Artikel ini menjelaskan pengertian, komponen, cara kerja layar sentuhnya, kelebihan, dan cara memilih ukuran yang cocok dengan ruangan Anda.
+      </p>
+      <p class="mt-6 text-sm muted">Diperbarui 1 Desember 2026. Disusun oleh tim {site.company}, penjual interactive flat panel KEINONE.</p>
+    </div>
+  </section>
+
+  <div class="wrap grid gap-12 py-(--section-gap-s) lg:grid-cols-12 lg:gap-8">
+    <nav aria-label="Daftar isi" class="lg:sticky lg:top-28 lg:col-span-3 lg:self-start">
+      <p class="font-semibold">Daftar isi</p>
+      <ol class="mt-4 flex flex-col gap-2 text-sm">
+        {toc.map(([id, label]) => (
+          <li><a class="link" href={`#${id}`}>{label}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <article class="flex flex-col gap-20 lg:col-span-8 lg:col-start-5">
+      <section class="flex flex-col gap-5">
+        <h2 id="pengertian">Apa itu interactive flat panel?</h2>
+        <p>
+          Menurut bab landasan teori di <a class="link" href={src.uin} rel="noopener">repositori UIN FAS Bengkulu</a>, interactive flat panel adalah perangkat tampilan elektronik layar lebar berbentuk panel datar yang mengintegrasikan fungsi komputer, proyektor, papan tulis, dan teknologi sensor sentuh dalam satu sistem terpadu. Sumber yang sama menyebutnya papan tulis digital interaktif.
+        </p>
+        <p>
+          Nama perangkat ini berbeda-beda. Puslapdik Kemendikdasmen menulis <a class="link" href={src.program} rel="noopener">Panel Interaktif Digital (Interactive Flat Panel/IFP)</a> dan <a class="link" href={src.smartboard} rel="noopener">Papan Interaktif Pintar (smartboard)</a>, sedangkan siaran pers Kemendikdasmen memakai Papan Interaktif Digital. Di pasaran, Anda juga akan menemukan istilah interactive display, interactive panel, dan smart board untuk perangkat serupa.
+        </p>
+        <p>
+          Kemendikdasmen menggambarkannya sebagai <a class="link" href={src.berita} rel="noopener">&ldquo;gawai pintar dalam versi lebih besar yang dilengkapi dengan koneksi internet dan ekosistem aplikasi&rdquo;</a> (berita 25 Mei 2026). Gambaran itu menjelaskan perbedaan terbesarnya dari papan tulis biasa: panel menjalankan aplikasi sendiri, dan isi layarnya bisa diubah langsung dengan sentuhan.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="komponen">Komponen utama interactive flat panel</h2>
+        <p>
+          Satu panel berisi beberapa perangkat yang biasanya dibeli terpisah. Tabel ini memakai KEINONE seri LG6780 sebagai contoh, dengan data dari datasheet KEINONE {site.priceDate}.
+        </p>
+        <div class="stock sheet">
+          <table class="register">
+            <thead>
+              <tr><th scope="col">Komponen</th><th scope="col">Fungsi</th><th scope="col">Contoh KEINONE LG6780</th></tr>
+            </thead>
+            <tbody>
+              {components.map(([name, fn, example]) => (
+                <tr>
+                  <td class="text-lg whitespace-normal">{name}</td>
+                  <td data-label="Fungsi" class="wide">{fn}</td>
+                  <td data-label="KEINONE LG6780" class="wide">{example}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Spesifikasi lengkap untuk keenam ukuran ada di halaman <a class="link" href="/#spesifikasi">interactive flat panel KEINONE</a>.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="cara-kerja">Cara kerja interactive flat panel</h2>
+        <h3>Layar dan komputer</h3>
+        <p>
+          Komputer di dalam panel mengirim tampilan ke layar, seperti gawai pintar yang jauh lebih besar. Sistem operasinya Android atau Windows, menurut sumber dari UIN FAS Bengkulu di atas. Sumber lain, misalnya laptop, tampil lewat kabel HDMI atau USB Type-C, atau lewat berbagi layar nirkabel.
+        </p>
+        <h3>Teknologi sentuh: inframerah dan kapasitif</h3>
+        <p>
+          Dua teknologi sentuh yang umum adalah inframerah dan kapasitif. Artikel <a class="link" href={src.touch} rel="noopener">Universitas Wira Buana</a> (16 Januari 2025) menulis bahwa layar inframerah memakai susunan sensor inframerah di sekitar layar untuk mendeteksi lokasi sentuhan. Layar kapasitif memakai kaca berlapis material konduktif transparan: jari yang juga konduktif mengubah medan listrik di layar, sehingga lokasi sentuhan bisa ditentukan. Layar kapasitif disebut mendukung multitouch.
+        </p>
+        <p>
+          Panel KEINONE LG6780 memakai sentuh inframerah 20 titik dengan respons 8 ms. Jumlah titik menentukan berapa jari yang terbaca bersamaan, jadi beberapa orang bisa menulis di layar yang sama. Sumber Wira Buana juga mencatat bahwa sensitivitas layar sentuh dapat terganggu oleh kotoran, minyak, atau air.
+        </p>
+        <h3>Papan tulis digital dan berbagi layar</h3>
+        <p>
+          Aplikasi papan tulis digital menyediakan kanvas tak terbatas untuk menulis, menggambar, dan memasukkan bentuk geometris, lalu menyimpan hasilnya sebagai dokumen digital yang siap dibagikan. Ponsel dan laptop bisa tersambung ke layar utama tanpa kabel, sehingga hasil kerja peserta langsung tampil di layar besar. Keduanya tercatat di bab landasan teori UIN FAS Bengkulu sebagai karakteristik IFP.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="fungsi">Fungsi interactive flat panel di sekolah dan kantor</h2>
+        <h3>Di sekolah</h3>
+        <p>
+          Sekolah di Indonesia sudah memakai perangkat ini dalam jumlah besar. Kemendikdasmen menargetkan 288.865 sekolah. Sampai 16 November 2025, proses pengiriman mencapai 215.572 dan lebih dari 173 ribu sekolah sudah menerima serta memanfaatkan panel, menurut <a class="link" href={src.program} rel="noopener">Puslapdik Kemendikdasmen</a>. Program ini disertai pelatihan bagi 64 ribu guru dan 1.450 guru serta tenaga kependidikan yang menjadi pendamping.
+        </p>
+        <p>
+          Isi yang ditampilkan bisa berupa teks, video, audio, gamifikasi, bahkan augmented reality, menurut <a class="link" href={src.smartboard} rel="noopener">Puslapdik</a>. Tinjauan Jurnal IKA mencatat Wordwall, Liveworksheet, dan Kahoot sebagai platform yang dipakai bersama layar interaktif di SD dan MI untuk asesmen dan keaktifan siswa, dengan Wordwall dilaporkan sangat efektif meningkatkan keaktifan siswa.
+        </p>
+        <figure>
+          <div data-slot="kelas" data-alt="Interactive flat panel di ruang kelas sekolah" class="aspect-[4/5] max-w-md rounded-card">
+            <Image src={kelas} alt="Guru menjelaskan materi budaya Nusantara di interactive flat panel KEINONE" widths={[480, 600]} sizes="(min-width: 64rem) 28rem, 90vw" />
+          </div>
+        </figure>
+        <p>
+          Contoh pemakaiannya tercatat di laman Kemendikdasmen. Seorang guru kimia di SMAN 14 Bandar Lampung memutar video edukasi dan membuka presentasi dalam satu waktu (<a class="link" href={src.berita} rel="noopener">berita 25 Mei 2026</a>). Seorang guru informatika di SMPN 86 Jakarta menilai perangkat ini lebih praktis karena tanpa kabel dan laptop tambahan, dan Direktur Jenderal PAUD Dikdasmen menyebut murid dapat memutar model, memperbesar, memperkecil, dan menjawab soal interaktif di layar (<a class="link" href={src.smartboard} rel="noopener">Puslapdik, 15 September 2025</a>).
+        </p>
+        <p>
+          Dari sisi penelitian, survei di <a class="link" href={src.visi} rel="noopener">Jurnal Ilmiah VISI (2024)</a> mencatat 96,9% siswa merespons positif papan interaktif di kelas. Tinjauan literatur di <a class="link" href={src.ika} rel="noopener">Jurnal IKA (Desember 2025)</a> menyimpulkan bahwa layar interaktif dinilai menarik dan positif oleh siswa SD dan MI, serta efektif meningkatkan motivasi, visualisasi konsep, dan pemahaman.
+        </p>
+        <h3>Di kantor dan ruang rapat</h3>
+        <p>
+          Panel dengan kamera dan mikrofon bawaan menjalankan rapat daring tanpa webcam tambahan. KEINONE LG6780 membawa kamera 48 MP dan 8 mikrofon, dan aplikasi Zoom, Google Meet, atau Microsoft Teams berjalan dari Android bawaan atau dari modul OPS Windows. Presenter bisa mengubah materi langsung di layar, dan peserta menyambungkan laptop lewat HDMI, USB Type-C, atau berbagi layar nirkabel.
+        </p>
+        <figure>
+          <div data-slot="rapat" data-alt="Interactive flat panel di ruang rapat" class="aspect-[4/5] max-w-md rounded-card">
+            <Image src={rapat} alt="Presentasi strategi pemasaran di ruang rapat memakai interactive flat panel" widths={[480, 600]} sizes="(min-width: 64rem) 28rem, 90vw" />
+          </div>
+        </figure>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="proyektor">Perbedaan interactive flat panel dengan proyektor</h2>
+        <p>
+          Bab landasan teori UIN FAS Bengkulu menulis bahwa proyektor konvensional bersifat searah, sedangkan IFP memakai sistem operasi pintar yang memungkinkan pengguna mengubah konten langsung di layar dengan jari atau stylus.
+        </p>
+        <p>
+          Secara fisik, proyektor memantulkan gambar ke dinding atau layar kain, sedangkan panel adalah layar yang menyala sendiri dan langsung bisa disentuh. Panel juga sudah berisi komputer Android, kamera, dan mikrofon, jadi satu unit menggantikan papan tulis, proyektor, dan webcam. Kecerahan layar KEINONE LG6780 adalah {spec('Kecerahan')}, dengan kontras {spec('Kontras')}.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="kelebihan">Kelebihan dan hal yang perlu diperhatikan</h2>
+        <h3>Kelebihan</h3>
+        <ul class="flex max-w-[65ch] list-disc flex-col gap-2 pl-6">
+          <li>Satu perangkat untuk menulis, menampilkan materi, menjalankan aplikasi, dan rapat daring.</li>
+          <li>Layar multitouch: sumber UIN FAS Bengkulu menyebut 20 sampai 40 titik pada IFP, dan KEINONE LG6780 mendukung 20 titik.</li>
+          <li>Berbagi layar nirkabel dari ponsel dan laptop.</li>
+          <li>Akses internet dan ekosistem aplikasi. Kemendikdasmen menyebut IFP memberi kepraktisan yang signifikan melalui efisiensi waktu.</li>
+          <li>Hasil tulisan di papan tulis digital bisa disimpan sebagai dokumen digital.</li>
+        </ul>
+        <h3>Yang perlu diperhatikan</h3>
+        <ul class="flex max-w-[65ch] list-disc flex-col gap-2 pl-6">
+          <li>Panel yang dikendalikan guru atau presenter saja berubah menjadi papan tulis pasif atau layar proyektor biasa. Kajian pembelajaran anak usia dini di repositori UIN FAS Bengkulu menyebut pola ini sebagai &ldquo;Dominasi Peran Guru&rdquo;. Beri peserta kesempatan menyentuh dan mencoba.</li>
+          <li>Pelatihan membantu. Program pemerintah menyertakan pelatihan bagi 64 ribu guru, menurut Puslapdik Kemendikdasmen.</li>
+          <li>Kotoran, minyak, atau air dapat mengganggu sensitivitas layar sentuh (Universitas Wira Buana).</li>
+          <li>Aplikasi Windows membutuhkan modul OPS. Tanpa modul itu, panel KEINONE berjalan dengan Android 14.</li>
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="istilah">Istilah pada lembar spesifikasi</h2>
+        <p>
+          Lembar spesifikasi interactive flat panel memakai beberapa istilah yang sering membingungkan. Artinya sebagai berikut.
+        </p>
+        <dl class="flex max-w-[65ch] flex-col gap-4">
+          {glossary.map(([term, meaning]) => (
+            <div>
+              <dt class="font-semibold">{term}</dt>
+              <dd class="m-0 mt-1 muted">{meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="cara-memilih">Cara memilih interactive flat panel</h2>
+        <p>
+          Mulai dari ruangannya, bukan dari spesifikasi. Tabel ini menunjukkan jumlah orang dan luas ruang untuk tiap ukuran KEINONE. Angkanya perkiraan dari KEINONE.
+        </p>
+        <div class="stock sheet">
+          <table class="register">
+            <thead>
+              <tr><th scope="col">Ukuran</th><th scope="col">Kapasitas</th><th scope="col">Luas ruang</th><th scope="col">Cocok untuk</th></tr>
+            </thead>
+            <tbody>
+              {sizes.map((s) => (
+                <tr>
+                  <td>{s.inch} inch</td>
+                  <td data-label="Kapasitas" class="wide">{s.people} orang</td>
+                  <td data-label="Luas" class="wide">{s.areaM2} m²</td>
+                  <td data-label="Cocok untuk" class="wide">{s.use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ol class="flex max-w-[65ch] list-decimal flex-col gap-2 pl-6">
+          <li>Ukuran: cocokkan jumlah orang dan luas ruangan dengan tabel di atas.</li>
+          <li>Sistem: Android 14 bawaan cukup untuk browser, papan tulis, dan presentasi. Aplikasi Windows membutuhkan modul OPS.</li>
+          <li>Sentuh: periksa jumlah titik dan respons sentuh. KEINONE LG6780 mendukung 20 titik dengan respons 8 ms.</li>
+          <li>Konektivitas: port di sisi depan ({spec('Port depan')}) memudahkan laptop tamu tersambung, dan Wi-Fi dipakai untuk berbagi layar.</li>
+          <li>Pemasangan: stand beroda dijual terpisah, dan bracket dinding bisa ditanyakan lewat WhatsApp.</li>
+          <li>Garansi: panel KEINONE bergaransi 2 tahun.</li>
+          <li>Biaya: harga unit belum termasuk PPN, ongkos kirim, dan instalasi. Rinciannya ada di halaman <a class="link" href="/harga-interactive-flat-panel/">harga interactive flat panel</a>.</li>
+        </ol>
+        <figure>
+          <div data-slot="ukuran" data-alt="Deretan panel berbagai ukuran" class="aspect-[3/4] max-w-md rounded-card">
+            <Image src={ukuran} alt="Deretan interactive flat panel KEINONE berbagai ukuran, dari 55 sampai 110 inch" widths={[480, 960]} sizes="(min-width: 64rem) 28rem, 90vw" />
+          </div>
+          <figcaption class="mt-3 text-sm muted">Panel KEINONE berjajar dari ukuran terbesar ke terkecil.</figcaption>
+        </figure>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="keinone">Interactive flat panel KEINONE di {site.company}</h2>
+        <p>
+          {site.company} menjual interactive flat panel KEINONE seri LG6780 dalam enam ukuran: {sizes.map((s) => s.inch).join(', ')} inch. Semua ukuran memakai Android 14, layar 4K, dan sentuh inframerah 20 titik, dengan {site.warranty.toLowerCase()}. Kami melayani Indonesia dengan fokus Jabodetabek.
+        </p>
+        <p>
+          Lihat <a class="link" href="/">interactive flat panel KEINONE</a> untuk ukuran, fitur, dan spesifikasi, atau kirim ukuran ruangan Anda lewat WhatsApp untuk dicocokkan dengan ukuran yang tersedia.
+        </p>
+        <div class="mt-2 flex flex-wrap gap-3">
+          <a class="btn btn--primary" href={wa('ARTIKEL', 'Halo CV. Galaksi Mitra Pratama, saya ingin berkonsultasi memilih ukuran interactive flat panel KEINONE untuk ruangan saya.')} rel="noopener">Konsultasi ukuran</a>
+          <a class="btn" href="/">Lihat produk KEINONE</a>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5">
+        <h2 id="sumber">Sumber</h2>
+        <ul class="flex max-w-[65ch] flex-col gap-4 text-sm">
+          {sources.map(([name, by, href, host]) => (
+            <li>{name}. {by}. <a class="link whitespace-nowrap" href={href} rel="noopener">{host}</a></li>
+          ))}
+          <li>Spesifikasi KEINONE LG6780: datasheet KEINONE, {site.priceDate}.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+
+  <Faq heading="Pertanyaan tentang interactive flat panel" items={faqs} />
+</Base>

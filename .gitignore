@@ -6,6 +6,8 @@ dist/
 # Internal material: pricing, quotations, datasheets, research (never committed or deployed)
 /Assets/
 /references/
+/docs
+/.claude
 
 # Environment and OS files
 .env
@@ -14,4 +16,7 @@ dist/
 Thumbs.db
 
 # Hallmark lint screenshots (regenerated on every run)
-.hallmark/shots/
+/.hallmark
+
+AGENTS.md
+CLAUDE.md
