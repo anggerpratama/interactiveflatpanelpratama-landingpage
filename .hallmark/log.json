@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Marquee Hero",
+  "theme": "blueprint",
+  "axes": "mid/geometric-sans/neutral",
+  "hero": "Counter",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "product cutout natural, owner photographs as cyanotypes, JNE capture",
+  "photos": [],
+  "entry": "src/styles/global.css",
+  "fingerprint": "counter-hero/dimension-register/split/pinned/spec-register/facts-showcase/faq-rows",
+  "sections": [
+   "hero",
+   "price register with dimension strings",
+   "split definition",
+   "pinned features",
+   "spec register",
+   "delivery facts",
+   "faq"
+  ],
+  "signature": "six panel widths drawn to scale on dimension strings, each priced",
+  "waived": [
+   "23",
+   "44c"
+  ],
+  "prompt": "KEINONE interactive flat panel landing and price page, Indonesian procurement, WhatsApp",
+  "date": "2026-12-01",
+  "mode": "build"
+ }
+]

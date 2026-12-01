@@ -1,0 +1,198 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { site, wa, juta, sizes, minPrice, maxPrice, type Faq as FaqItem } from '../data/site';
+import ukuran from '../assets/keinone-ukuran-55-110.jpg';
+import stand from '../assets/keinone-ifp-stand.png';
+
+const title = `Harga Interactive Flat Panel KEINONE ${site.priceDate}`;
+const description = `Daftar harga interactive flat panel KEINONE ${site.priceDate}: 55 inch ${juta(minPrice)} sampai 98 inch ${juta(maxPrice)}. Harga unit, belum PPN, ongkir, dan instalasi.`;
+
+const bySize = (inch: number) => sizes.find((s) => s.inch === inch)!;
+const s55 = bySize(55), s75 = bySize(75), s85 = bySize(85), s86 = bySize(86), s98 = bySize(98);
+
+const factors = [
+  { title: 'Ukuran panel', text: `Selisih 55 inch ke 98 inch sekitar ${juta(s98.price - s55.price)}.` },
+  { title: 'Modul OPS Windows', text: 'Komputer Windows di slot panel. Opsional, harga saat penawaran.' },
+  { title: 'Stand atau bracket', text: `Stand beroda ${juta(s55.stand)}, 98 inch ${juta(s98.stand)}.` },
+  { title: 'Sertifikat TKDN', text: 'Sering disyaratkan pengadaan instansi. Tanyakan tipe bersertifikat.' },
+];
+
+const extras = [
+  { title: 'PPN', text: 'Dihitung sesuai ketentuan pajak yang berlaku saat transaksi.' },
+  { title: 'Ongkos kirim', text: 'Biaya kirim dan asuransi dari Jakarta ke kota tujuan.' },
+  { title: 'Instalasi', text: 'Pemasangan stand atau bracket dan pengenalan cara pakai di lokasi.' },
+];
+
+const questions = [
+  { title: 'Windows atau Android?', text: 'Aplikasi Windows butuh modul OPS. Selain itu, Android bawaan cukup.' },
+  { title: 'Berapa orang di ruangan?', text: 'Kapasitas ruang menentukan ukuran panel.' },
+  { title: 'Perlu TKDN?', text: 'Sebutkan bila pengadaan mensyaratkan sertifikat TKDN.' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Berapa harga interactive flat panel 75 inch?',
+    a: `<p>Interactive flat panel KEINONE 75 inch dijual ${juta(s75.price)} per unit (${site.priceDate}), belum termasuk PPN, ongkos kirim, dan instalasi. Stand beroda menambah ${juta(s75.stand)}. Ukuran ini cocok untuk ruang rapat kantor atau ruang kelas berisi ${s75.people} orang dengan luas ${s75.areaM2} m².</p>`,
+  },
+  {
+    q: 'Berapa harga interactive flat panel 86 inch?',
+    a: `<p>KEINONE 86 inch dijual ${juta(s86.price)} per unit, dan versi 85 inch ${juta(s85.price)} (${site.priceDate}). Keduanya untuk ruang berisi ${s86.people} orang dengan luas ${s86.areaM2} m², misalnya kelas besar, ruang pelatihan, atau boardroom. Harga belum termasuk PPN, ongkos kirim, instalasi, dan stand.</p>`,
+  },
+  {
+    q: 'Apakah harga sudah termasuk PPN?',
+    a: '<p>Belum. Semua harga di halaman ini adalah harga unit sebelum PPN. PPN dihitung sesuai ketentuan pajak yang berlaku dan ditambahkan pada penawaran, bersama ongkos kirim dan biaya instalasi bila Anda membutuhkannya.</p>',
+  },
+  {
+    q: 'Apakah stand sudah termasuk dalam harga?',
+    a: `<p>Belum. Stand beroda dijual terpisah ${juta(s55.stand)} untuk ukuran 55 sampai 86 inch dan ${juta(s98.stand)} untuk 98 inch. Bila panel akan dipasang di dinding, tanyakan bracket dinding lewat WhatsApp.</p>`,
+  },
+  {
+    q: 'Apa itu modul OPS dan apakah wajib?',
+    a: '<p>OPS (Open Pluggable Specification) adalah komputer Windows berbentuk modul yang dipasang di slot belakang panel. Modul ini tidak wajib, karena panel sudah memakai Android 14 dengan RAM 8 GB dan penyimpanan 128 GB. Tambahkan OPS bila Anda perlu menjalankan aplikasi Windows langsung di layar. Harganya diberikan saat penawaran.</p>',
+  },
+  {
+    q: 'Bagaimana cara minta penawaran harga?',
+    a: `<p>Kirim pesan WhatsApp ke <a class="link whitespace-nowrap" href="${wa('FAQ-HARGA')}" rel="noopener">${site.phoneDisplay}</a> dengan ukuran, jumlah unit, kota tujuan, dan kebutuhan stand atau modul OPS. Penawaran berisi harga unit, PPN, ongkos kirim, dan biaya instalasi.</p>`,
+  },
+];
+
+const strip = (html: string) => html.replace(/<[^>]+>/g, '');
+const productImage = new URL((await getImage({ src: stand, format: 'png' })).src, Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Interactive Flat Panel KEINONE',
+    brand: { '@type': 'Brand', name: 'KEINONE' },
+    image: productImage,
+    offers: sizes.map((s) => ({
+      '@type': 'Offer',
+      name: `Interactive Flat Panel KEINONE ${s.inch} inch`,
+      price: s.price,
+      priceCurrency: 'IDR',
+      url: pageUrl,
+      seller: { '@id': `${site.url}/#organization` },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Harga interactive flat panel', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <section class="border-b-2 border-rule pt-(--section-gap-s) pb-14">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+        <ol class="flex gap-2">
+          <li><a class="link" href="/">Beranda</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Harga</li>
+        </ol>
+      </nav>
+      <h1 class="display-xl mt-6">Harga Interactive Flat Panel KEINONE</h1>
+      <div class="mt-10 grid items-end gap-8 border-t border-rule pt-6 lg:grid-cols-12">
+        <p class="lg:col-span-7">
+          <span class="price block text-[length:var(--text-display-s)] leading-none"><span class="whitespace-nowrap">{juta(minPrice)}</span> sampai <span class="whitespace-nowrap">{juta(maxPrice)}</span></span>
+          <small class="mt-2 block text-sm text-muted">Harga unit {site.priceDate}, ukuran 55 sampai 98 inch</small>
+        </p>
+        <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+          <a class="btn btn--primary" href={wa('HARGA-HERO')} rel="noopener">Minta penawaran</a>
+          <a class="btn" href="#daftar-harga">Lihat daftar harga</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="daftar-harga" class="bg-paper-2 pt-24 pb-(--section-gap-s)">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 class="lg:col-span-7">Daftar harga per ukuran</h2>
+        <p class="text-muted lg:col-span-4 lg:col-start-9">Belum termasuk PPN, ongkos kirim, dan instalasi. Harga dapat berubah.</p>
+      </div>
+      <table class="register mt-12">
+        <thead>
+          <tr><th scope="col">Ukuran</th><th scope="col">Kapasitas</th><th scope="col">Luas ruang</th><th scope="col">Harga unit</th><th scope="col">Stand</th></tr>
+        </thead>
+        <tbody>
+          {sizes.map((s) => (
+            <tr>
+              <td>{s.inch} inch</td>
+              <td data-label="Kapasitas" class="wide max-sm:order-2">{s.people} orang</td>
+              <td data-label="Luas" class="wide max-sm:order-2">{s.areaM2} m²</td>
+              <td class="price text-[length:var(--text-title)] max-sm:order-1">{juta(s.price)}</td>
+              <td data-label="Stand" class="wide max-sm:order-2">{juta(s.stand)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="py-(--section-gap)">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <h2>Yang membuat harga berbeda</h2>
+        <dl class="mt-10 border-t-2 border-rule">
+          {factors.map((f) => (
+            <div class="border-b border-rule-2 py-5">
+              <dt class="font-display text-[length:var(--text-title)] font-semibold">{f.title}</dt>
+              <dd class="m-0 mt-2 text-muted">{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figure class="lg:col-span-5 lg:col-start-8">
+        <div class="fig aspect-[3/4]" data-slot="ukuran" data-alt="Deretan panel berbagai ukuran">
+          <Image src={ukuran} alt="Deretan interactive flat panel KEINONE berbagai ukuran, dari 55 sampai 110 inch" widths={[480, 960]} sizes="(min-width: 64rem) 35vw, 90vw" />
+        </div>
+        <figcaption class="mt-3 text-sm text-muted">Panel KEINONE berjajar dari ukuran terbesar ke terkecil.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="border-y-2 border-rule bg-paper-3 py-(--section-gap-s)">
+    <div class="wrap">
+      <h2 class="max-w-[24ch]">Biaya di luar harga unit</h2>
+      <ul class="mt-12 grid gap-8 md:grid-cols-3">
+        {extras.map((e) => (
+          <li class="border-t-2 border-rule pt-6">
+            <h3>{e.title}</h3>
+            <p class="mt-3 text-muted">{e.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq heading="Pertanyaan tentang harga" items={faqs} />
+
+  <section class="border-t-2 border-rule py-(--section-gap-s)">
+    <div class="wrap">
+      <h2 class="max-w-[24ch]">Sebelum minta penawaran</h2>
+      <ol class="mt-12 grid gap-8 md:grid-cols-3">
+        {questions.map((q, i) => (
+          <li class="border-t-2 border-rule pt-6">
+            <span class="num text-sm text-muted">{i + 1}</span>
+            <h3 class="mt-3">{q.title}</h3>
+            <p class="mt-3 text-muted">{q.text}</p>
+          </li>
+        ))}
+      </ol>
+      <a class="btn mt-12" href={wa('HARGA-PENUTUP', 'Halo CV. Galaksi Mitra Pratama, saya ingin penawaran interactive flat panel KEINONE. Ukuran: , jumlah unit: , kota tujuan: .')} rel="noopener">Kirim lewat WhatsApp</a>
+    </div>
+  </section>
+</Base>

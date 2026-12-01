@@ -1,0 +1,24 @@
+---
+import type { Faq } from '../data/site';
+
+interface Props {
+  heading: string;
+  items: Faq[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section id="faq" class="py-(--section-gap)">
+  <div class="wrap">
+    <h2 class="max-w-[24ch]">{heading}</h2>
+    <div class="faq mt-12">
+      {items.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <div set:html={f.a} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

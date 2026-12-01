@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://interactiveflatpanelpratama.com/sitemap-index.xml
