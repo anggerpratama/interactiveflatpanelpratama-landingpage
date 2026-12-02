@@ -1,22 +1,19 @@
 @theme static {
   --color-*: initial;
   --color-paper: #FFFFFF;
-  --color-paper-2: #FFF5EB;
-  --color-paper-3: #FFDEBC;
-  --color-ink: #052354;
+  --color-ink: #0F172A;
   --color-accent: #FF5A00;
   --color-accent-ink: #FFFFFF;
-  --color-rule: #FFB875;
+  --color-rule: #CBD5E1;
   --color-rule-2: #E0E5ED;
-  --color-muted: #485D7E;
-  --color-band: #052354;
+  --color-muted: #475569;
+  --color-band: #0F172A;
   --color-band-type: #FFFFFF;
-  --color-band-muted: #DCE5F4;
-  --color-band-rule: #456086;
-  --color-focus: #052354;
-  --color-band-focus: #FFB875;
+  --color-band-muted: #CBD5E1;
+  --color-band-rule: #475569;
+  --color-focus: #0F172A;
+  --color-band-focus: #FFFFFF;
   --color-bar: #FF5A00;
-  --color-track: #FFDEBC;
 
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);

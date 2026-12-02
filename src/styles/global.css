@@ -3,8 +3,9 @@
 /* Hallmark · waive 44c · compact price and explainer heroes with breadcrumbs · The price and explainer heroes give the first screen to the price range and opening article text. */
 /* Hallmark · waive 77 · approved two-column panel comparison and single-action closing band · The panel comparison has two subjects, and the closing WhatsApp action uses the existing quotation checklist. */
 /* Hallmark · answered F2 · the Astro JSON-LD spread in Base is syntax for the schema array. */
-/* Hallmark · critique: make the mounted panel the first visual, then let the room-size guide and installation photos answer practical questions. */
+/* Hallmark · critique: lead with the wall-mounted panel in a real meeting room and divide white sections with slate rules. Orange highlights actions and size bars. */
 /* Hallmark · gate 40: owner-approved white on #FF5A00 (3.13:1). Primary labels use 1.2rem and weight 700 to meet the 3:1 threshold for large text. */
+/* Hallmark · dismissed 74 · the owner specified exact ink #0F172A for text, bands and focus in GC-C1N6FOOFFXEA. */
 /* Hallmark · dropped: General Sans, Geist Mono, paper textures, letterpress, tags and faux stamps. */
 @import "tailwindcss";
 @import "./tokens.css";
@@ -35,8 +36,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    border: 1px solid var(--color-rule-2);
     border-radius: var(--radius-pill);
-    background: var(--color-paper-2);
+    background: var(--color-paper);
     color: var(--color-ink);
     padding: 0.375rem 0.875rem;
     font-size: var(--text-sm);
@@ -147,50 +149,41 @@
 
   .hero-stage {
     position: relative;
-    display: grid;
-    place-items: center;
-    isolation: isolate;
     width: min(100%, 860px);
     margin-inline: auto;
-    padding: 16px;
+    overflow: hidden;
     border-radius: var(--radius-card);
-    background: var(--color-paper-2);
+    background: var(--color-rule-2);
     box-shadow: var(--shadow-stage);
   }
 
   .hero-stage img {
-    width: auto;
-    height: 224px;
-    object-fit: contain;
-    filter: drop-shadow(0 12px 12px color-mix(in srgb, var(--color-ink) 22%, transparent));
+    width: 100%;
+    height: clamp(224px, 34dvh, 330px);
+    object-fit: cover;
+    object-position: 50% 42%;
   }
 
   .hero-chips {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 12px;
+    position: absolute;
+    inset: clamp(8px, 2%, 16px);
+    pointer-events: none;
   }
 
   .hero-chips li {
-    padding: 0.5rem 0.875rem;
+    position: absolute;
+    padding: 0.375rem clamp(0.5rem, 1.6vw, 0.875rem);
     border: 1px solid var(--color-rule-2);
     border-radius: var(--radius-pill);
     background: var(--color-paper);
     box-shadow: var(--shadow-card);
-    font-size: var(--text-sm);
+    font-size: clamp(0.75rem, 1.5vw, var(--text-sm));
     font-weight: 600;
   }
 
-  @media (min-width: 48rem) {
-    .hero-stage img { height: clamp(224px, 34dvh, 330px); }
-    .hero-chips { position: absolute; inset: 0; pointer-events: none; }
-    .hero-chips li { position: absolute; }
-    .hero-chips li:nth-child(1) { inset: 22% auto auto 3%; transform: rotate(-6deg); }
-    .hero-chips li:nth-child(2) { inset: 34% 2% auto auto; transform: rotate(5deg); }
-    .hero-chips li:nth-child(3) { inset: auto auto 16% 5%; transform: rotate(-3deg); }
-  }
+  .hero-chips li:nth-child(1) { inset: 0 auto auto 0; }
+  .hero-chips li:nth-child(2) { inset: 0 0 auto auto; }
+  .hero-chips li:nth-child(3) { inset: auto auto 0 0; }
 
   .fact-strip {
     display: flex;
@@ -213,14 +206,12 @@
   }
 
   .subpage-hero {
-    border-bottom: 1px solid var(--color-rule);
-    background: var(--color-paper-2);
+    border-bottom: 1px solid var(--color-rule-2);
     padding-block: clamp(32px, 6vw, 80px) var(--section-gap-s);
   }
 
   .price-range {
     padding: clamp(16px, 3vw, 32px);
-    border-color: var(--color-rule);
     line-height: 1.2;
   }
 
@@ -256,7 +247,7 @@
     display: block;
     overflow: hidden;
     border-radius: var(--radius-pill);
-    background: var(--color-track);
+    background: var(--color-rule-2);
   }
 
   .bar {
@@ -292,8 +283,8 @@
     transform: none;
   }
   .groove [role="tab"][aria-selected="true"] {
-    border-color: var(--color-paper-3);
-    background: var(--color-paper-3);
+    border-color: var(--color-paper);
+    background: var(--color-paper);
     color: var(--color-ink);
   }
 
@@ -394,7 +385,7 @@
     transition: transform var(--duration-short) ease;
   }
 
-  .faq summary:hover { background: var(--color-paper-2); }
+  .faq summary:hover { background: var(--color-rule-2); }
   .faq details[open] summary::after { transform: rotate(45deg); }
   .faq details:not([open]) > div { display: none; }
   .faq details > div {

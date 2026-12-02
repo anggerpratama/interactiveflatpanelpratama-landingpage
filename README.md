@@ -11,7 +11,7 @@ Live at `https://interactiveflatpanelpratama.com`. Leads come in through WhatsAp
 
 ## Stack
 
-Astro 7.4 (static) · Tailwind CSS 4.3 (`@tailwindcss/vite`) · `@astrojs/sitemap` · TypeScript (strict). Design built with the Hallmark skill, Coral theme in the owner palette (`#FF5A00` `#052354` `#FFB875` `#FFDEBC` `#FFF5EB` `#FFFFFF`); see `AGENTS.md` section 6.
+Astro 7.4 (static) · Tailwind CSS 4.3 (`@tailwindcss/vite`) · `@astrojs/sitemap` · TypeScript (strict). The Hallmark design uses orange `#FF5A00`, ink black `#0F172A`, white `#FFFFFF` and the slate neutrals defined in `AGENTS.md` section 6.
 
 ## Requirements
 

@@ -13,6 +13,7 @@ import pengiriman from '../assets/pengiriman-tulungagung.png';
 import instalasiRapat from '../assets/instalasi-ruang-rapat.jpg';
 import instalasiKelas from '../assets/instalasi-ruang-kelas.jpg';
 import instalasiDinding from '../assets/instalasi-ruang-rapat-dinding.jpg';
+import instalasiBaru from '../assets/instalasi-ruang-baru.JPG';
 import instalasiKerja from '../assets/instalasi-ruang-kerja.jpg';
 
 const title = 'Interactive Flat Panel KEINONE, Garansi 2 Tahun';
@@ -58,7 +59,7 @@ const readSpecs = [
 const installs = [
   { img: instalasiRapat, slot: 'Ruang rapat', alt: 'Seorang pengguna menyentuh layar interactive flat panel di ruang rapat, dua peserta menonton', caption: 'Ruang rapat: seorang pengguna mengoperasikan layar sentuh, dua peserta menonton.' },
   { img: instalasiKelas, slot: 'Ruang kelas', alt: 'Slide pelajaran tampil di interactive flat panel pada stand beroda di ruang kelas', caption: 'Ruang kelas: slide pelajaran tampil di panel pada stand beroda.' },
-  { img: instalasiDinding, slot: 'Ruang rapat, panel di dinding', alt: 'Interactive flat panel terpasang di dinding ruang rapat', caption: 'Ruang rapat dengan panel terpasang di dinding.' },
+  { img: instalasiBaru, slot: 'Panel pada stand beroda', alt: 'Interactive flat panel pada stand beroda di depan dinding putih, layar menampilkan beranda Android', caption: 'Panel pada stand beroda di depan dinding putih.' },
   { img: instalasiKerja, slot: 'Ruang kerja', alt: 'Interactive flat panel pada stand beroda di ruang kerja', caption: 'Ruang kerja: panel pada stand beroda.' },
 ];
 
@@ -170,7 +171,7 @@ const schema = [
       </div>
 
       <div class="hero-stage mt-5">
-        <Image src={stand} alt="Interactive flat panel KEINONE di atas stand beroda" widths={[320, 480, 653]} sizes="(min-width: 64rem) 490px, (min-width: 48rem) 380px, 90vw" loading="eager" fetchpriority="high" />
+        <Image src={instalasiDinding} alt="Interactive flat panel terpasang di dinding ruang rapat" widths={[480, 860, 1280, 1599]} sizes="(min-width: 60rem) 860px, 92vw" loading="eager" fetchpriority="high" />
         <ul class="hero-chips" role="list">
           <li>{site.warranty}</li>
           <li>Melayani Jabodetabek</li>
@@ -211,7 +212,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="bg-paper-2 py-(--section-gap-s)">
+  <section class="border-t border-rule-2 py-(--section-gap-s)">
     <div class="wrap">
       <h2>Interactive flat panel dan proyektor</h2>
       <div class="mt-8 grid gap-(--gap-columns) md:grid-cols-2">
@@ -245,7 +246,7 @@ const schema = [
     </div>
   </section>
 
-  <section id="ukuran" class="bg-paper-2 py-(--section-gap)">
+  <section id="ukuran" class="border-t border-rule-2 py-(--section-gap)">
     <div class="wrap">
       <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:items-end">
         <h2>Pilih ukuran interactive flat panel sesuai ruangan</h2>
@@ -320,7 +321,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="bg-paper-2 py-(--section-gap-s)">
+  <section class="border-t border-rule-2 py-(--section-gap-s)">
     <div class="wrap">
       <h2 class="max-w-[26ch]">Android bawaan atau Windows lewat modul OPS</h2>
       <div class="mt-8 grid gap-(--gap-columns) md:grid-cols-2">
@@ -366,7 +367,7 @@ const schema = [
       <h2>Cara memesan lewat WhatsApp</h2>
       <ol class="mt-8 grid gap-(--gap-columns) md:grid-cols-3" role="list">
         {steps.map((s, i) => (
-          <li class="border-t border-rule pt-5">
+          <li class="border-t border-rule-2 pt-5">
             <span class="step-number mb-5" aria-hidden="true">{i + 1}</span>
             <h3>{s.title}</h3>
             <p class="muted mt-3">{s.text}</p>
@@ -381,7 +382,7 @@ const schema = [
     <div class="wrap">
       <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:items-end">
         <h2>Terpasang di ruang kelas dan ruang rapat</h2>
-        <p class="muted">Foto pemasangan interactive flat panel di ruang rapat, ruang kelas, dan ruang kerja.</p>
+        <p class="muted">Foto pemasangan interactive flat panel di berbagai ruangan.</p>
       </div>
       <div class="mt-8 grid gap-(--gap-columns) sm:grid-cols-2">
         {installs.map((p) => (
@@ -396,7 +397,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="bg-paper-2 py-(--section-gap-s)">
+  <section class="border-t border-rule-2 py-(--section-gap-s)">
     <div class="wrap">
       <h2>Dikirim dari Jakarta ke Tulungagung</h2>
       <p class="muted mt-3">Contoh pengiriman satu unit KEINONE lewat JNE, Oktober 2026.</p>
@@ -432,7 +433,7 @@ const schema = [
     <div class="wrap grid items-center gap-(--gap-columns) lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]">
       <div>
         <h2 class="max-w-[20ch]">Garansi 2 tahun dan wilayah layanan</h2>
-        <p class="mt-5 inline-flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-rule bg-paper-2 px-5 py-4">
+        <p class="mt-5 inline-flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-rule-2 px-5 py-4">
           <span class="price text-display-s leading-none">2 tahun</span>
           <small class="muted text-sm">Garansi interactive flat panel KEINONE</small>
         </p>
